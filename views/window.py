@@ -1,0 +1,17 @@
+from PySide6.QtWidgets import QMainWindow
+from views.main_window import Ui_MainWindow
+
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+
+        self.ui = Ui_MainWindow()
+        self.ui.setupUi(self)
+
+         # Conectar el botón Buscar
+        self.ui.btnBuscar.clicked.connect(self.buscar_producto)
+
+    def buscar_producto(self):
+        texto = self.ui.txtBuscar.text()
+        print(f"Buscando: {texto}")
