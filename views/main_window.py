@@ -16,10 +16,11 @@ from PySide6.QtGui import (QAction, QBrush, QColor, QConicalGradient,
     QIcon, QImage, QKeySequence, QLinearGradient,
     QPainter, QPalette, QPixmap, QRadialGradient,
     QTransform)
-from PySide6.QtWidgets import (QApplication, QFrame, QGridLayout, QHBoxLayout,
-    QHeaderView, QLabel, QLineEdit, QMainWindow,
-    QMenu, QMenuBar, QPushButton, QSizePolicy,
-    QStatusBar, QTableView, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QAbstractItemView, QApplication, QFrame, QGridLayout,
+    QHBoxLayout, QHeaderView, QLabel, QLineEdit,
+    QMainWindow, QMenu, QMenuBar, QPushButton,
+    QSizePolicy, QStatusBar, QTableWidget, QTableWidgetItem,
+    QVBoxLayout, QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
@@ -39,7 +40,7 @@ class Ui_MainWindow(object):
         self.frameBusqueda.setFrameShadow(QFrame.Shadow.Raised)
         self.horizontalLayoutWidget = QWidget(self.frameBusqueda)
         self.horizontalLayoutWidget.setObjectName(u"horizontalLayoutWidget")
-        self.horizontalLayoutWidget.setGeometry(QRect(10, 10, 511, 80))
+        self.horizontalLayoutWidget.setGeometry(QRect(10, 10, 801, 80))
         self.horizontalLayout = QHBoxLayout(self.horizontalLayoutWidget)
         self.horizontalLayout.setSpacing(8)
         self.horizontalLayout.setObjectName(u"horizontalLayout")
@@ -60,26 +61,41 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout.addWidget(self.btnBuscar)
 
-
-        self.verticalLayout.addWidget(self.frameBusqueda)
-
-        self.frameProductos = QFrame(self.centralwidget)
+        self.frameProductos = QFrame(self.frameBusqueda)
         self.frameProductos.setObjectName(u"frameProductos")
+        self.frameProductos.setGeometry(QRect(0, 100, 821, 214))
         self.frameProductos.setFrameShape(QFrame.Shape.StyledPanel)
         self.frameProductos.setFrameShadow(QFrame.Shadow.Raised)
-        self.verticalLayoutWidget_2 = QWidget(self.frameProductos)
-        self.verticalLayoutWidget_2.setObjectName(u"verticalLayoutWidget_2")
-        self.verticalLayoutWidget_2.setGeometry(QRect(10, 10, 160, 80))
-        self.verticalLayout_2 = QVBoxLayout(self.verticalLayoutWidget_2)
+        self.verticalLayout_3 = QVBoxLayout(self.frameProductos)
+        self.verticalLayout_3.setObjectName(u"verticalLayout_3")
+        self.verticalLayout_2 = QVBoxLayout()
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
-        self.verticalLayout_2.setContentsMargins(0, 0, 0, 0)
-        self.tblProductos = QTableView(self.verticalLayoutWidget_2)
+        self.tblProductos = QTableWidget(self.frameProductos)
+        if (self.tblProductos.columnCount() < 10):
+            self.tblProductos.setColumnCount(10)
+        __qtablewidgetitem = QTableWidgetItem()
+        self.tblProductos.setHorizontalHeaderItem(0, __qtablewidgetitem)
+        __qtablewidgetitem1 = QTableWidgetItem()
+        self.tblProductos.setHorizontalHeaderItem(1, __qtablewidgetitem1)
+        __qtablewidgetitem2 = QTableWidgetItem()
+        self.tblProductos.setHorizontalHeaderItem(2, __qtablewidgetitem2)
+        __qtablewidgetitem3 = QTableWidgetItem()
+        self.tblProductos.setHorizontalHeaderItem(3, __qtablewidgetitem3)
+        __qtablewidgetitem4 = QTableWidgetItem()
+        self.tblProductos.setHorizontalHeaderItem(4, __qtablewidgetitem4)
         self.tblProductos.setObjectName(u"tblProductos")
+        self.tblProductos.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.tblProductos.setAlternatingRowColors(True)
+        self.tblProductos.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.tblProductos.setColumnCount(10)
 
         self.verticalLayout_2.addWidget(self.tblProductos)
 
 
-        self.verticalLayout.addWidget(self.frameProductos)
+        self.verticalLayout_3.addLayout(self.verticalLayout_2)
+
+
+        self.verticalLayout.addWidget(self.frameBusqueda)
 
 
         self.gridLayout.addLayout(self.verticalLayout, 0, 0, 1, 1)
@@ -125,6 +141,16 @@ class Ui_MainWindow(object):
         self.lblBuscar.setText(QCoreApplication.translate("MainWindow", u"Buscar:", None))
         self.txtBuscar.setPlaceholderText(QCoreApplication.translate("MainWindow", u"Buscar por c\u00f3digo, nombre o c\u00f3digo de barras...", None))
         self.btnBuscar.setText(QCoreApplication.translate("MainWindow", u"Buscar", None))
+        ___qtablewidgetitem = self.tblProductos.horizontalHeaderItem(0)
+        ___qtablewidgetitem.setText(QCoreApplication.translate("MainWindow", u"C\u00f3digo", None))
+        ___qtablewidgetitem1 = self.tblProductos.horizontalHeaderItem(1)
+        ___qtablewidgetitem1.setText(QCoreApplication.translate("MainWindow", u"Descripci\u00f3n", None))
+        ___qtablewidgetitem2 = self.tblProductos.horizontalHeaderItem(2)
+        ___qtablewidgetitem2.setText(QCoreApplication.translate("MainWindow", u"Existencia", None))
+        ___qtablewidgetitem3 = self.tblProductos.horizontalHeaderItem(3)
+        ___qtablewidgetitem3.setText(QCoreApplication.translate("MainWindow", u"Precio", None))
+        ___qtablewidgetitem4 = self.tblProductos.horizontalHeaderItem(4)
+        ___qtablewidgetitem4.setText(QCoreApplication.translate("MainWindow", u"Ubicaci\u00f3n", None))
         self.menuArchivo.setTitle(QCoreApplication.translate("MainWindow", u"Archivo", None))
         self.menuInventario.setTitle(QCoreApplication.translate("MainWindow", u"Inventario", None))
         self.menuVentas.setTitle(QCoreApplication.translate("MainWindow", u"Ventas", None))

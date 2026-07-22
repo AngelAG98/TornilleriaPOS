@@ -1,4 +1,4 @@
-from conexion import obtener_conexion
+from database.conexion import obtener_conexion
 
 def crear_tablas():
     conexion = obtener_conexion()

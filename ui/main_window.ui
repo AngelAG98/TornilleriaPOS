@@ -36,7 +36,7 @@
           <rect>
            <x>10</x>
            <y>10</y>
-           <width>511</width>
+           <width>801</width>
            <height>80</height>
           </rect>
          </property>
@@ -82,28 +82,71 @@
           </item>
          </layout>
         </widget>
-       </widget>
-      </item>
-      <item>
-       <widget class="QFrame" name="frameProductos">
-        <property name="frameShape">
-         <enum>QFrame::Shape::StyledPanel</enum>
-        </property>
-        <property name="frameShadow">
-         <enum>QFrame::Shadow::Raised</enum>
-        </property>
-        <widget class="QWidget" name="verticalLayoutWidget_2">
+        <widget class="QFrame" name="frameProductos">
          <property name="geometry">
           <rect>
-           <x>10</x>
-           <y>10</y>
-           <width>160</width>
-           <height>80</height>
+           <x>0</x>
+           <y>100</y>
+           <width>821</width>
+           <height>214</height>
           </rect>
          </property>
-         <layout class="QVBoxLayout" name="verticalLayout_2">
+         <property name="frameShape">
+          <enum>QFrame::Shape::StyledPanel</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Shadow::Raised</enum>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_3">
           <item>
-           <widget class="QTableView" name="tblProductos"/>
+           <layout class="QVBoxLayout" name="verticalLayout_2">
+            <item>
+             <widget class="QTableWidget" name="tblProductos">
+              <property name="editTriggers">
+               <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+              </property>
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+              </property>
+              <property name="columnCount">
+               <number>10</number>
+              </property>
+              <column>
+               <property name="text">
+                <string>Código</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Descripción</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Existencia</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Precio</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Ubicación</string>
+               </property>
+              </column>
+              <column/>
+              <column/>
+              <column/>
+              <column/>
+              <column/>
+             </widget>
+            </item>
+           </layout>
           </item>
          </layout>
         </widget>
