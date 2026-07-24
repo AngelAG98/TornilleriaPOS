@@ -1,4 +1,5 @@
 from PySide6.QtWidgets import QMainWindow, QTableWidgetItem
+from views.nuevo_producto_window import NuevoProducto
 from views.main_window import Ui_MainWindow
 from controllers.producto_controller import obtener_productos
 from PySide6.QtWidgets import (
@@ -8,6 +9,7 @@ from PySide6.QtWidgets import (
 )
 
 
+
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -15,12 +17,19 @@ class MainWindow(QMainWindow):
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
 
+        self.ui.actionNuevoProducto.triggered.connect(self.abrir_nuevo_producto)
 
          # Conectar el botón Buscar
         self.ui.btnBuscar.clicked.connect(self.buscar_producto)
         
         self.configurar_tabla()
         self.cargar_productos()
+
+    def abrir_nuevo_producto(self):
+        ventana = NuevoProducto()
+
+        if ventana.exec():
+            self.cargar_productos()
 
     def buscar_producto(self):
         texto = self.ui.txtBuscar.text()
@@ -63,9 +72,31 @@ class MainWindow(QMainWindow):
             self.ui.tblProductos.setItem(
                 fila, 0, QTableWidgetItem(str(producto["codigo"] or ""))
             )
-            self.ui.tblProductos.setItem(
-                fila, 1, QTableWidgetItem(str(producto["descripcion"]))
+
+            partes_descripcion = [
+                producto["descripcion"],
+                producto["cabeza"],
+                producto["rosca"],
+                producto["diametro"],
+            ]
+
+            if producto["largo"]:
+                partes_descripcion.append(f'x {producto["largo"]}')
+
+            partes_descripcion.append(producto["material"])
+
+            descripcion_completa = " ".join(
+                str(parte).strip()
+                for parte in partes_descripcion
+                if parte and str(parte).strip()
             )
+
+            self.ui.tblProductos.setItem(
+                fila,
+                1,
+                QTableWidgetItem(descripcion_completa)
+            )
+
             self.ui.tblProductos.setItem(
                 fila, 2, QTableWidgetItem(str(producto["existencia"]))
             )

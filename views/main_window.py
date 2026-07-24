@@ -28,6 +28,8 @@ class Ui_MainWindow(object):
             MainWindow.setObjectName(u"MainWindow")
         MainWindow.resize(1200, 700)
         MainWindow.setMinimumSize(QSize(1200, 700))
+        self.actionNuevoProducto = QAction(MainWindow)
+        self.actionNuevoProducto.setObjectName(u"actionNuevoProducto")
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.gridLayout = QGridLayout(self.centralwidget)
@@ -130,6 +132,7 @@ class Ui_MainWindow(object):
         self.menubar.addAction(self.menuReportes.menuAction())
         self.menubar.addAction(self.menuConfiguracion.menuAction())
         self.menubar.addAction(self.menuAyuda.menuAction())
+        self.menuInventario.addAction(self.actionNuevoProducto)
 
         self.retranslateUi(MainWindow)
 
@@ -138,6 +141,7 @@ class Ui_MainWindow(object):
 
     def retranslateUi(self, MainWindow):
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"Tornilleria POS", None))
+        self.actionNuevoProducto.setText(QCoreApplication.translate("MainWindow", u"Nuevo Producto", None))
         self.lblBuscar.setText(QCoreApplication.translate("MainWindow", u"Buscar:", None))
         self.txtBuscar.setPlaceholderText(QCoreApplication.translate("MainWindow", u"Buscar por c\u00f3digo, nombre o c\u00f3digo de barras...", None))
         self.btnBuscar.setText(QCoreApplication.translate("MainWindow", u"Buscar", None))
