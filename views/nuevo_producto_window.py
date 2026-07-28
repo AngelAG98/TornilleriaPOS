@@ -1,7 +1,6 @@
-from PySide6.QtWidgets import QDialog
-
+from PySide6.QtWidgets import QDialog, QMessageBox
 from views.nuevo_producto import Ui_Dialog
-from controllers.producto_controller import guardar_producto
+from controllers.producto_controller import guardar_producto, codigo_existe
 
 class NuevoProducto(QDialog):
     def __init__(self):
@@ -57,7 +56,7 @@ class NuevoProducto(QDialog):
         self.ui.btnGuardar.clicked.connect(self.guardar_producto)
 
     def guardar_producto(self):
-        codigo = self.ui.txtCodigo.text()
+        codigo = self.ui.txtCodigo.text().strip().upper()
         categoria = self.ui.txtCategoria.currentText()
         descripcion = self.ui.txtDescripcion.text()
         diametro = self.ui.txtDiametro.text()
@@ -71,6 +70,44 @@ class NuevoProducto(QDialog):
         costo = self.ui.txtCosto.value()
         minimo = self.ui.txtMinimo.value()
         ubicacion = self.ui.txtUbicacion.text()
+
+        # Validaciones#
+
+        # Validar código
+        if not codigo.strip():
+            QMessageBox.warning(
+                self,
+                "Campo obligatorio",
+                "Debe ingresar un código."
+            )
+            return
+
+        # Validar descripción
+        if not descripcion.strip():
+            QMessageBox.warning(
+                self,
+                "Campo obligatorio",
+                "Debe ingresar una descripción."
+            )
+            return
+
+        # Validar precio
+        if precio_pieza <= 0:
+            QMessageBox.warning(
+                self,
+                "Precio inválido",
+                "El precio por pieza debe ser mayor que cero."
+            )
+            return
+
+        if codigo_existe(codigo.strip()):
+            QMessageBox.warning(
+                self,
+                "Código duplicado",
+                "Ya existe un producto con ese código."
+            )
+            return
+
 
         guardar_producto(
             codigo,
@@ -89,6 +126,12 @@ class NuevoProducto(QDialog):
             ubicacion
         )
 
+        QMessageBox.information(
+            self,
+            "Producto guardado",
+            "El producto se guardó correctamente."
+        )
+        
         self.accept()
         
         

@@ -16,6 +16,20 @@ def obtener_productos():
 
     return productos
 
+def codigo_existe(codigo):
+    conexion = obtener_conexion()
+    cursor = conexion.cursor()
+
+    cursor.execute("""
+        SELECT id
+        FROM productos
+        WHERE codigo = ?
+    """, (codigo,))
+
+    producto = cursor.fetchone()
+    conexion.close()
+
+    return producto is not None
 
 def guardar_producto(
     codigo,
