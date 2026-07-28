@@ -161,3 +161,15 @@ def guardar_producto(
 
     conexion.commit()
     conexion.close()
+
+def eliminar_producto(producto_id):
+    conexion = obtener_conexion()
+    cursor = conexion.cursor()
+
+    cursor.execute("""
+        DELETE FROM productos
+        WHERE id = ?
+    """, (producto_id,))
+
+    conexion.commit()
+    conexion.close()

@@ -88,7 +88,7 @@
            <x>0</x>
            <y>100</y>
            <width>821</width>
-           <height>214</height>
+           <height>531</height>
           </rect>
          </property>
          <property name="frameShape">
@@ -175,6 +175,7 @@
      <string>Inventario</string>
     </property>
     <addaction name="actionNuevoProducto"/>
+    <addaction name="actionEliminarProducto"/>
    </widget>
    <widget class="QMenu" name="menuVentas">
     <property name="title">
@@ -213,6 +214,11 @@
   <action name="actionNuevoProducto">
    <property name="text">
     <string>Nuevo Producto</string>
+   </property>
+  </action>
+  <action name="actionEliminarProducto">
+   <property name="text">
+    <string>Eliminar Producto</string>
    </property>
   </action>
  </widget>

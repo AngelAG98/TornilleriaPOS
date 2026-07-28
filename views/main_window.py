@@ -30,6 +30,8 @@ class Ui_MainWindow(object):
         MainWindow.setMinimumSize(QSize(1200, 700))
         self.actionNuevoProducto = QAction(MainWindow)
         self.actionNuevoProducto.setObjectName(u"actionNuevoProducto")
+        self.actionEliminarProducto = QAction(MainWindow)
+        self.actionEliminarProducto.setObjectName(u"actionEliminarProducto")
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.gridLayout = QGridLayout(self.centralwidget)
@@ -65,7 +67,7 @@ class Ui_MainWindow(object):
 
         self.frameProductos = QFrame(self.frameBusqueda)
         self.frameProductos.setObjectName(u"frameProductos")
-        self.frameProductos.setGeometry(QRect(0, 100, 821, 214))
+        self.frameProductos.setGeometry(QRect(0, 100, 821, 531))
         self.frameProductos.setFrameShape(QFrame.Shape.StyledPanel)
         self.frameProductos.setFrameShadow(QFrame.Shadow.Raised)
         self.verticalLayout_3 = QVBoxLayout(self.frameProductos)
@@ -133,6 +135,7 @@ class Ui_MainWindow(object):
         self.menubar.addAction(self.menuConfiguracion.menuAction())
         self.menubar.addAction(self.menuAyuda.menuAction())
         self.menuInventario.addAction(self.actionNuevoProducto)
+        self.menuInventario.addAction(self.actionEliminarProducto)
 
         self.retranslateUi(MainWindow)
 
@@ -142,6 +145,7 @@ class Ui_MainWindow(object):
     def retranslateUi(self, MainWindow):
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"Tornilleria POS", None))
         self.actionNuevoProducto.setText(QCoreApplication.translate("MainWindow", u"Nuevo Producto", None))
+        self.actionEliminarProducto.setText(QCoreApplication.translate("MainWindow", u"Eliminar Producto", None))
         self.lblBuscar.setText(QCoreApplication.translate("MainWindow", u"Buscar:", None))
         self.txtBuscar.setPlaceholderText(QCoreApplication.translate("MainWindow", u"Buscar por c\u00f3digo, nombre o c\u00f3digo de barras...", None))
         self.btnBuscar.setText(QCoreApplication.translate("MainWindow", u"Buscar", None))
