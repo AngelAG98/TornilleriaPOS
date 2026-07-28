@@ -31,6 +31,80 @@ def codigo_existe(codigo):
 
     return producto is not None
 
+def obtener_producto_por_codigo(codigo):
+    conexion = obtener_conexion()
+    cursor = conexion.cursor()
+
+    cursor.execute("""
+        SELECT *
+        FROM productos
+        WHERE codigo = ?
+    """, (codigo,))
+
+    producto = cursor.fetchone()
+    conexion.close()
+
+    return producto
+
+def actualizar_producto(
+    producto_id,
+    codigo,
+    categoria,
+    descripcion,
+    diametro,
+    largo,
+    material,
+    cabeza,
+    rosca,
+    existencia,
+    precio_pieza,
+    precio_ciento,
+    costo,
+    minimo,
+    ubicacion
+):
+    conexion = obtener_conexion()
+    cursor = conexion.cursor()
+
+    cursor.execute("""
+        UPDATE productos
+        SET
+            codigo = ?,
+            categoria = ?,
+            descripcion = ?,
+            diametro = ?,
+            largo = ?,
+            material = ?,
+            cabeza = ?,
+            rosca = ?,
+            existencia = ?,
+            precio_pieza = ?,
+            precio_ciento = ?,
+            costo = ?,
+            minimo = ?,
+            ubicacion = ?
+        WHERE id = ?
+    """, (
+        codigo,
+        categoria,
+        descripcion,
+        diametro,
+        largo,
+        material,
+        cabeza,
+        rosca,
+        existencia,
+        precio_pieza,
+        precio_ciento,
+        costo,
+        minimo,
+        ubicacion,
+        producto_id
+    ))
+
+    conexion.commit()
+    conexion.close()
+
 def guardar_producto(
     codigo,
     categoria,

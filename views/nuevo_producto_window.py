@@ -1,14 +1,37 @@
 from PySide6.QtWidgets import QDialog, QMessageBox
 from views.nuevo_producto import Ui_Dialog
-from controllers.producto_controller import guardar_producto, codigo_existe
+from controllers.producto_controller import (
+    guardar_producto,
+    actualizar_producto,
+    codigo_existe
+)
 
 class NuevoProducto(QDialog):
-    def __init__(self):
+    def __init__(self, producto=None):
         super().__init__()
-
 
         self.ui = Ui_Dialog()
         self.ui.setupUi(self)
+
+        self.producto = producto
+
+        if self.producto:
+            self.setWindowTitle("Editar Producto")
+
+            self.ui.txtCodigo.setText(self.producto["codigo"])
+            self.ui.txtCategoria.setCurrentText(self.producto["categoria"])
+            self.ui.txtDescripcion.setText(self.producto["descripcion"])
+            self.ui.txtDiametro.setText(self.producto["diametro"])
+            self.ui.txtLargo.setText(self.producto["largo"])
+            self.ui.txtMaterial.setCurrentText(self.producto["material"])
+            self.ui.txtCabeza.setCurrentText(self.producto["cabeza"])
+            self.ui.txtRosca.setCurrentText(self.producto["rosca"])
+            self.ui.txtExistencia.setValue(self.producto["existencia"])
+            self.ui.txtPrecioPieza.setValue(self.producto["precio_pieza"])
+            self.ui.txtPrecioCiento.setValue(self.producto["precio_ciento"])
+            self.ui.txtCosto.setValue(self.producto["costo"])
+            self.ui.txtMinimo.setValue(self.producto["minimo"])
+            self.ui.txtUbicacion.setText(self.producto["ubicacion"])
 
         self.ui.txtCategoria.addItems([
             "Tornillo estándar",
@@ -100,7 +123,12 @@ class NuevoProducto(QDialog):
             )
             return
 
-        if codigo_existe(codigo.strip()):
+        codigo_original = None
+
+        if self.producto:
+            codigo_original = str(self.producto["codigo"]).strip().upper()
+
+        if codigo != codigo_original and codigo_existe(codigo):
             QMessageBox.warning(
                 self,
                 "Código duplicado",
@@ -109,29 +137,53 @@ class NuevoProducto(QDialog):
             return
 
 
-        guardar_producto(
-            codigo,
-            categoria,
-            descripcion,
-            diametro,
-            largo,
-            material,
-            cabeza,
-            rosca,
-            existencia,
-            precio_pieza,
-            precio_ciento,
-            costo,
-            minimo,
-            ubicacion
-        )
+        if self.producto:
+            actualizar_producto(
+                self.producto["id"],
+                codigo,
+                categoria,
+                descripcion,
+                diametro,
+                largo,
+                material,
+                cabeza,
+                rosca,
+                existencia,
+                precio_pieza,
+                precio_ciento,
+                costo,
+                minimo,
+                ubicacion
+            )
 
-        QMessageBox.information(
-            self,
-            "Producto guardado",
-            "El producto se guardó correctamente."
-        )
-        
+            QMessageBox.information(
+                self,
+                "Producto actualizado",
+                "Los cambios se guardaron correctamente."
+            )
+
+        else:
+            guardar_producto(
+                codigo,
+                categoria,
+                descripcion,
+                diametro,
+                largo,
+                material,
+                cabeza,
+                rosca,
+                existencia,
+                precio_pieza,
+                precio_ciento,
+                costo,
+                minimo,
+                ubicacion
+            )
+
+            QMessageBox.information(
+                self,
+                "Producto guardado",
+                "El producto se guardó correctamente."
+            )
+
         self.accept()
-        
-        

@@ -1,7 +1,10 @@
 from PySide6.QtWidgets import QMainWindow, QTableWidgetItem
 from views.nuevo_producto_window import NuevoProducto
 from views.main_window import Ui_MainWindow
-from controllers.producto_controller import obtener_productos
+from controllers.producto_controller import (
+    obtener_productos,
+    obtener_producto_por_codigo
+)
 from PySide6.QtWidgets import (
     QMainWindow,
     QTableWidgetItem,
@@ -21,6 +24,8 @@ class MainWindow(QMainWindow):
 
          # Conectar el botón Buscar
         self.ui.btnBuscar.clicked.connect(self.buscar_producto)
+
+        self.ui.tblProductos.cellDoubleClicked.connect(self.editar_producto)
         
         self.configurar_tabla()
         self.cargar_productos()
@@ -34,6 +39,16 @@ class MainWindow(QMainWindow):
     def buscar_producto(self):
         texto = self.ui.txtBuscar.text()
         print(f"Buscando: {texto}")
+
+    def editar_producto(self, fila, columna):
+        codigo = self.ui.tblProductos.item(fila, 0).text()
+
+        producto = obtener_producto_por_codigo(codigo)
+
+        ventana = NuevoProducto(producto)
+
+        if ventana.exec():
+            self.cargar_productos()
     
     def configurar_tabla(self):
         self.ui.tblProductos.setColumnCount(5)
