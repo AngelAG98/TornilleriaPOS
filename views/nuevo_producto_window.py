@@ -15,6 +15,51 @@ class NuevoProducto(QDialog):
 
         self.producto = producto
 
+        # Llenar ComboBox de categoría
+        self.ui.txtCategoria.addItems([
+            "Tornillo estándar",
+            "Tornillo fino",
+            "Tornillo milimétrico",
+            "Pija",
+            "Birlo",
+            "Rondana",
+            "Tuerca",
+            "Remache",
+            "Herramienta"
+        ])
+
+        # Llenar ComboBox de material
+        self.ui.txtMaterial.addItems([
+            "Normal",
+            "Grado 5",
+            "Grado 8",
+            "Galvanizado",
+            "Aglomerada"
+        ])
+
+        # Llenar ComboBox de cabeza
+        self.ui.txtCabeza.addItems([
+            "Hexagonal",
+            "Allen",
+            "Allen Plano",
+            "Combinada",
+            "Plana",
+            "Coche",
+            "Arado"
+        ])
+
+        # Llenar ComboBox de rosca
+        self.ui.txtRosca.addItems([
+            "Estándar",
+            "Fina",
+            "Milimétrica",
+            "MM 1.00",
+            "MM 1.25",
+            "MM 1.50",
+            "MM 2.00",
+            "MM 2.50"
+        ])
+
         if self.producto:
             self.setWindowTitle("Editar Producto")
 
@@ -33,50 +78,70 @@ class NuevoProducto(QDialog):
             self.ui.txtMinimo.setValue(self.producto["minimo"])
             self.ui.txtUbicacion.setText(self.producto["ubicacion"])
 
-        self.ui.txtCategoria.addItems([
-            "Tornillo estándar",
-            "Tornillo fino",
-            "Tornillo milimétrico",
-            "Pija",
-            "Birlo",
-            "Rondana",
-            "Tuerca",
-            "Remache",
-            "Herramienta"
-        ])
-
-        self.ui.txtMaterial.addItems([
-            "Normal",
-            "Grado 5",
-            "Grado 8",
-            "Galvanizado",
-            "Aglomerada"
-        ])
-
-        self.ui.txtCabeza.addItems([
-            "Hexagonal",
-            "Allen",
-            "Allen Plano",
-            "Combinada",
-            "Plana",
-            "Coche",
-            "Arado"
-        ])
-
-        self.ui.txtRosca.addItems([
-            "Estándar",
-            "Fina",
-            "Milimétrica",
-            "MM 1.00",
-            "MM 1.25",
-            "MM 1.50",
-            "MM 2.00",
-            "MM 2.50"
-        ])
 
         # Conectar botones
         self.ui.btnCancelar.clicked.connect(self.close)
         self.ui.btnGuardar.clicked.connect(self.guardar_producto)
+
+        # Cargar datos si se está editando un producto
+        if self.producto:
+            self.setWindowTitle("Editar Producto")
+
+            self.ui.txtCodigo.setText(
+                str(self.producto["codigo"] or "")
+            )
+
+            self.ui.txtCategoria.setCurrentText(
+                str(self.producto["categoria"] or "")
+            )
+
+            self.ui.txtDescripcion.setText(
+                str(self.producto["descripcion"] or "")
+            )
+
+            self.ui.txtDiametro.setText(
+                str(self.producto["diametro"] or "")
+            )
+
+            self.ui.txtLargo.setText(
+                str(self.producto["largo"] or "")
+            )
+
+            self.ui.txtMaterial.setCurrentText(
+                str(self.producto["material"] or "")
+            )
+
+            self.ui.txtCabeza.setCurrentText(
+                str(self.producto["cabeza"] or "")
+            )
+
+            self.ui.txtRosca.setCurrentText(
+                str(self.producto["rosca"] or "")
+            )
+
+            self.ui.txtExistencia.setValue(
+                self.producto["existencia"] or 0
+            )
+
+            self.ui.txtPrecioPieza.setValue(
+                self.producto["precio_pieza"] or 0
+            )
+
+            self.ui.txtPrecioCiento.setValue(
+                self.producto["precio_ciento"] or 0
+            )
+
+            self.ui.txtCosto.setValue(
+                self.producto["costo"] or 0
+            )
+
+            self.ui.txtMinimo.setValue(
+                self.producto["minimo"] or 0
+            )
+
+            self.ui.txtUbicacion.setText(
+                str(self.producto["ubicacion"] or "")
+            )
 
     def guardar_producto(self):
         codigo = self.ui.txtCodigo.text().strip().upper()
