@@ -18,16 +18,16 @@ from PySide6.QtGui import (QAction, QBrush, QColor, QConicalGradient,
     QTransform)
 from PySide6.QtWidgets import (QAbstractItemView, QApplication, QFrame, QGridLayout,
     QHBoxLayout, QHeaderView, QLabel, QLineEdit,
-    QMainWindow, QMenu, QMenuBar, QPushButton,
-    QSizePolicy, QStatusBar, QTableWidget, QTableWidgetItem,
-    QVBoxLayout, QWidget)
+    QMainWindow, QMenu, QMenuBar, QSizePolicy,
+    QStatusBar, QTableWidget, QTableWidgetItem, QVBoxLayout,
+    QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
         MainWindow.resize(1200, 700)
-        MainWindow.setMinimumSize(QSize(1200, 700))
+        MainWindow.setMinimumSize(QSize(900, 600))
         self.actionNuevoProducto = QAction(MainWindow)
         self.actionNuevoProducto.setObjectName(u"actionNuevoProducto")
         self.actionEliminarProducto = QAction(MainWindow)
@@ -59,11 +59,6 @@ class Ui_MainWindow(object):
         self.txtBuscar.setClearButtonEnabled(True)
 
         self.horizontalLayout.addWidget(self.txtBuscar)
-
-        self.btnBuscar = QPushButton(self.horizontalLayoutWidget)
-        self.btnBuscar.setObjectName(u"btnBuscar")
-
-        self.horizontalLayout.addWidget(self.btnBuscar)
 
         self.frameProductos = QFrame(self.frameBusqueda)
         self.frameProductos.setObjectName(u"frameProductos")
@@ -148,7 +143,6 @@ class Ui_MainWindow(object):
         self.actionEliminarProducto.setText(QCoreApplication.translate("MainWindow", u"Eliminar Producto", None))
         self.lblBuscar.setText(QCoreApplication.translate("MainWindow", u"Buscar:", None))
         self.txtBuscar.setPlaceholderText(QCoreApplication.translate("MainWindow", u"Buscar por c\u00f3digo, nombre o c\u00f3digo de barras...", None))
-        self.btnBuscar.setText(QCoreApplication.translate("MainWindow", u"Buscar", None))
         ___qtablewidgetitem = self.tblProductos.horizontalHeaderItem(0)
         ___qtablewidgetitem.setText(QCoreApplication.translate("MainWindow", u"C\u00f3digo", None))
         ___qtablewidgetitem1 = self.tblProductos.horizontalHeaderItem(1)

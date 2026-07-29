@@ -1,4 +1,13 @@
-from PySide6.QtWidgets import QMainWindow, QTableWidgetItem
+from PySide6.QtWidgets import (
+    QMainWindow,
+    QTableWidgetItem,
+    QHeaderView,
+    QAbstractItemView,
+    QMessageBox
+)
+from PySide6.QtGui import QColor
+from PySide6.QtCore import Qt
+
 from views.nuevo_producto_window import NuevoProducto
 from views.main_window import Ui_MainWindow
 from controllers.producto_controller import (
@@ -6,13 +15,6 @@ from controllers.producto_controller import (
     obtener_producto_por_codigo,
     eliminar_producto
 )
-from PySide6.QtWidgets import (
-    QMainWindow,
-    QTableWidgetItem,
-    QAbstractItemView,
-    QMessageBox
-)
-
 
 
 class MainWindow(QMainWindow):
@@ -25,8 +27,6 @@ class MainWindow(QMainWindow):
         self.ui.actionNuevoProducto.triggered.connect(self.abrir_nuevo_producto)
         self.ui.actionEliminarProducto.triggered.connect(self.eliminar_producto)
 
-         # Conectar el botón Buscar
-        self.ui.btnBuscar.clicked.connect(self.buscar_producto)
         self.ui.txtBuscar.textChanged.connect(self.buscar_producto)
 
         self.ui.tblProductos.cellDoubleClicked.connect(self.editar_producto)
@@ -102,6 +102,7 @@ class MainWindow(QMainWindow):
     
     def configurar_tabla(self):
         self.ui.tblProductos.setColumnCount(5)
+
         self.ui.tblProductos.setHorizontalHeaderLabels([
             "Código",
             "Descripción",
@@ -118,11 +119,21 @@ class MainWindow(QMainWindow):
             QAbstractItemView.EditTrigger.NoEditTriggers
         )
 
-        self.ui.tblProductos.horizontalHeader().setStretchLastSection(True)
+        header = self.ui.tblProductos.horizontalHeader()
+
+         # Columnas con ancho fijo
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.Fixed)
+        header.setSectionResizeMode(2, QHeaderView.ResizeMode.Fixed)
+        header.setSectionResizeMode(3, QHeaderView.ResizeMode.Fixed)
+        header.setSectionResizeMode(4, QHeaderView.ResizeMode.Fixed)
+
+        # La descripción usa todo el espacio disponible
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+
         self.ui.tblProductos.setColumnWidth(0, 120)
-        self.ui.tblProductos.setColumnWidth(1, 350)
         self.ui.tblProductos.setColumnWidth(2, 100)
         self.ui.tblProductos.setColumnWidth(3, 100)
+        self.ui.tblProductos.setColumnWidth(4, 120)
 
 
     def cargar_productos(self):
@@ -133,10 +144,6 @@ class MainWindow(QMainWindow):
         for producto in productos:
             fila = self.ui.tblProductos.rowCount()
             self.ui.tblProductos.insertRow(fila)
-
-            self.ui.tblProductos.setItem(
-                fila, 0, QTableWidgetItem(str(producto["codigo"] or ""))
-            )
 
             partes_descripcion = [
                 producto["descripcion"],
@@ -156,18 +163,40 @@ class MainWindow(QMainWindow):
                 if parte and str(parte).strip()
             )
 
-            self.ui.tblProductos.setItem(
-                fila,
-                1,
-                QTableWidgetItem(descripcion_completa)
-            )
+            datos_fila = [
+                str(producto["codigo"] or ""),
+                descripcion_completa,
+                str(producto["existencia"]),
+                f'${producto["precio_pieza"]:.2f}',
+                str(producto["ubicacion"] or "")
+            ]
 
-            self.ui.tblProductos.setItem(
-                fila, 2, QTableWidgetItem(str(producto["existencia"]))
-            )
-            self.ui.tblProductos.setItem(
-                fila, 3, QTableWidgetItem(f'${producto["precio_pieza"]:.2f}')
-            )
-            self.ui.tblProductos.setItem(
-                fila, 4, QTableWidgetItem(str(producto["ubicacion"] or ""))
-            )
+            existencia = producto["existencia"] or 0
+            minimo = producto["minimo"] or 0
+
+            if existencia == 0:
+                color_fondo = QColor(170, 35, 35)
+            elif existencia <= minimo:
+                color_fondo = QColor(200, 170, 40)
+            else:
+                color_fondo = None
+
+            for columna, dato in enumerate(datos_fila):
+                item = QTableWidgetItem(dato)
+
+                # Centrar existencia
+                if columna == 2:
+                    item.setTextAlignment(Qt.AlignCenter)
+
+                # Alinear precio a la derecha y centrado verticalmente
+                elif columna == 3:
+                    item.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
+
+                if color_fondo:
+                    item.setBackground(color_fondo)
+
+                self.ui.tblProductos.setItem(
+                    fila,
+                    columna,
+                    item
+                )
