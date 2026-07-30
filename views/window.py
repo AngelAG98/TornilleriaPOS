@@ -3,9 +3,11 @@ from PySide6.QtWidgets import (
     QTableWidgetItem,
     QHeaderView,
     QAbstractItemView,
-    QMessageBox
+    QMessageBox,
+    QMenu
 )
-from PySide6.QtGui import QColor
+
+from PySide6.QtGui import QColor, QShortcut, QKeySequence
 from PySide6.QtCore import Qt
 
 from views.nuevo_producto_window import NuevoProducto
@@ -33,6 +35,7 @@ class MainWindow(QMainWindow):
         
         self.configurar_tabla()
         self.cargar_productos()
+        self.configurar_atajos()
 
     def abrir_nuevo_producto(self):
         ventana = NuevoProducto()
@@ -135,15 +138,56 @@ class MainWindow(QMainWindow):
         self.ui.tblProductos.setColumnWidth(3, 100)
         self.ui.tblProductos.setColumnWidth(4, 120)
 
+        self.ui.tblProductos.setSortingEnabled(True)
+
+        self.ui.tblProductos.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.ui.tblProductos.customContextMenuRequested.connect(
+            self.mostrar_menu_contextual
+        )
+
+
+    def mostrar_menu_contextual(self, posicion):
+
+        fila = self.ui.tblProductos.indexAt(posicion).row()
+
+        if fila < 0:
+            return
+
+        self.ui.tblProductos.selectRow(fila)
+
+        menu = QMenu(self)
+
+        accion_editar = menu.addAction("✏ Editar")
+        accion_eliminar = menu.addAction("🗑 Eliminar")
+
+        accion = menu.exec(
+            self.ui.tblProductos.viewport().mapToGlobal(posicion)
+        )
+
+        if accion == accion_editar:
+            self.editar_producto(fila, 0)
+
+        elif accion == accion_eliminar:
+            self.eliminar_producto()
+
 
     def cargar_productos(self):
-        productos = obtener_productos()
+        tabla = self.ui.tblProductos
 
-        self.ui.tblProductos.setRowCount(0)
+        # Guardar el orden actual
+        header = tabla.horizontalHeader()
+        columna_orden = header.sortIndicatorSection()
+        sentido_orden = header.sortIndicatorOrder()
+
+        # Evitar que las filas se muevan mientras se insertan
+        tabla.setSortingEnabled(False)
+
+        productos = obtener_productos()
+        tabla.setRowCount(0)
 
         for producto in productos:
-            fila = self.ui.tblProductos.rowCount()
-            self.ui.tblProductos.insertRow(fila)
+            fila = tabla.rowCount()
+            tabla.insertRow(fila)
 
             partes_descripcion = [
                 producto["descripcion"],
@@ -182,21 +226,125 @@ class MainWindow(QMainWindow):
                 color_fondo = None
 
             for columna, dato in enumerate(datos_fila):
-                item = QTableWidgetItem(dato)
 
-                # Centrar existencia
+                if columna == 2:
+                    item = QTableWidgetItem()
+                    item.setData(
+                        Qt.ItemDataRole.DisplayRole,
+                        existencia
+                    )
+
+                elif columna == 3:
+                    precio = producto["precio_pieza"] or 0
+
+                    item = QTableWidgetItem()
+                    item.setData(
+                        Qt.ItemDataRole.DisplayRole,
+                        precio
+                    )
+                    item.setText(f"${precio:.2f}")
+
+                else:
+                    item = QTableWidgetItem(dato)
+
                 if columna == 2:
                     item.setTextAlignment(Qt.AlignCenter)
 
-                # Alinear precio a la derecha y centrado verticalmente
                 elif columna == 3:
-                    item.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
+                    item.setTextAlignment(
+                        Qt.AlignRight | Qt.AlignVCenter
+                    )
 
                 if color_fondo:
                     item.setBackground(color_fondo)
 
-                self.ui.tblProductos.setItem(
-                    fila,
-                    columna,
-                    item
-                )
+                tabla.setItem(fila, columna, item)
+
+        # Reactivar el ordenamiento
+        tabla.setSortingEnabled(True)
+
+        # Restaurar el orden que estaba usando el usuario
+        tabla.sortItems(columna_orden, sentido_orden)
+
+        total_productos = len(productos)
+
+        inventario_bajo = sum(
+            1 for p in productos
+            if (p["existencia"] or 0) > 0
+            and (p["existencia"] or 0) <= (p["minimo"] or 0)
+        )
+
+        agotados = sum(
+            1 for p in productos
+            if (p["existencia"] or 0) == 0
+        )
+
+        self.ui.lblTotalProductos.setText(
+            f"Productos: {total_productos}"
+        )
+
+        self.ui.lblInventarioBajo.setText(
+            f"Inventario bajo: {inventario_bajo}"
+        )
+
+        self.ui.lblAgotados.setText(
+            f"Agotados: {agotados}"
+        )
+
+    def configurar_atajos(self):
+        self.atajo_nuevo = QShortcut(
+            QKeySequence("Ctrl+N"),
+            self
+        )
+        self.atajo_nuevo.activated.connect(
+            self.abrir_nuevo_producto
+        )
+
+        self.atajo_buscar = QShortcut(
+            QKeySequence("Ctrl+F"),
+            self
+        )
+        self.atajo_buscar.activated.connect(
+            self.enfocar_busqueda
+        )
+
+        self.atajo_editar = QShortcut(
+            QKeySequence("F2"),
+            self
+        )
+        self.atajo_editar.activated.connect(
+            self.editar_producto_seleccionado
+        )
+
+        self.atajo_eliminar = QShortcut(
+            QKeySequence("Delete"),
+            self
+        )
+        self.atajo_eliminar.activated.connect(
+            self.eliminar_producto
+        )
+
+        self.atajo_recargar = QShortcut(
+            QKeySequence("F5"),
+            self
+        )
+        self.atajo_recargar.activated.connect(
+            self.cargar_productos
+        )
+
+    def enfocar_busqueda(self):
+        self.ui.txtBuscar.setFocus()
+        self.ui.txtBuscar.selectAll()
+
+    def editar_producto_seleccionado(self):
+        fila = self.ui.tblProductos.currentRow()
+
+        if fila < 0:
+            QMessageBox.information(
+                self,
+                "Editar producto",
+                "Selecciona un producto para editar."
+            )
+            return
+
+        self.editar_producto(fila, 0)

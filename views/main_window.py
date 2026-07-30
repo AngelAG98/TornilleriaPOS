@@ -62,7 +62,7 @@ class Ui_MainWindow(object):
 
         self.frameProductos = QFrame(self.frameBusqueda)
         self.frameProductos.setObjectName(u"frameProductos")
-        self.frameProductos.setGeometry(QRect(0, 100, 821, 531))
+        self.frameProductos.setGeometry(QRect(0, 100, 821, 481))
         self.frameProductos.setFrameShape(QFrame.Shape.StyledPanel)
         self.frameProductos.setFrameShadow(QFrame.Shadow.Raised)
         self.verticalLayout_3 = QVBoxLayout(self.frameProductos)
@@ -93,6 +93,15 @@ class Ui_MainWindow(object):
 
         self.verticalLayout_3.addLayout(self.verticalLayout_2)
 
+        self.lblTotalProductos = QLabel(self.frameBusqueda)
+        self.lblTotalProductos.setObjectName(u"lblTotalProductos")
+        self.lblTotalProductos.setGeometry(QRect(10, 590, 121, 18))
+        self.lblInventarioBajo = QLabel(self.frameBusqueda)
+        self.lblInventarioBajo.setObjectName(u"lblInventarioBajo")
+        self.lblInventarioBajo.setGeometry(QRect(160, 590, 161, 18))
+        self.lblAgotados = QLabel(self.frameBusqueda)
+        self.lblAgotados.setObjectName(u"lblAgotados")
+        self.lblAgotados.setGeometry(QRect(330, 590, 121, 18))
 
         self.verticalLayout.addWidget(self.frameBusqueda)
 
@@ -153,6 +162,9 @@ class Ui_MainWindow(object):
         ___qtablewidgetitem3.setText(QCoreApplication.translate("MainWindow", u"Precio", None))
         ___qtablewidgetitem4 = self.tblProductos.horizontalHeaderItem(4)
         ___qtablewidgetitem4.setText(QCoreApplication.translate("MainWindow", u"Ubicaci\u00f3n", None))
+        self.lblTotalProductos.setText(QCoreApplication.translate("MainWindow", u"Productos: 0", None))
+        self.lblInventarioBajo.setText(QCoreApplication.translate("MainWindow", u"Inventario Bajo: 0", None))
+        self.lblAgotados.setText(QCoreApplication.translate("MainWindow", u"Agotados: 0", None))
         self.menuArchivo.setTitle(QCoreApplication.translate("MainWindow", u"Archivo", None))
         self.menuInventario.setTitle(QCoreApplication.translate("MainWindow", u"Inventario", None))
         self.menuVentas.setTitle(QCoreApplication.translate("MainWindow", u"Ventas", None))

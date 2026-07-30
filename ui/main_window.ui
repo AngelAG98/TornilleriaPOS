@@ -81,7 +81,7 @@
            <x>0</x>
            <y>100</y>
            <width>821</width>
-           <height>531</height>
+           <height>481</height>
           </rect>
          </property>
          <property name="frameShape">
@@ -142,6 +142,45 @@
            </layout>
           </item>
          </layout>
+        </widget>
+        <widget class="QLabel" name="lblTotalProductos">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>590</y>
+           <width>121</width>
+           <height>18</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Productos: 0</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="lblInventarioBajo">
+         <property name="geometry">
+          <rect>
+           <x>160</x>
+           <y>590</y>
+           <width>161</width>
+           <height>18</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Inventario Bajo: 0</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="lblAgotados">
+         <property name="geometry">
+          <rect>
+           <x>330</x>
+           <y>590</y>
+           <width>121</width>
+           <height>18</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Agotados: 0</string>
+         </property>
         </widget>
        </widget>
       </item>
