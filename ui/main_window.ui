@@ -213,6 +213,7 @@
     <property name="title">
      <string>Ventas</string>
     </property>
+    <addaction name="actionNuevaVenta"/>
    </widget>
    <widget class="QMenu" name="menuCompras">
     <property name="title">
@@ -251,6 +252,11 @@
   <action name="actionEliminarProducto">
    <property name="text">
     <string>Eliminar Producto</string>
+   </property>
+  </action>
+  <action name="actionNuevaVenta">
+   <property name="text">
+    <string>Nueva Venta</string>
    </property>
   </action>
  </widget>

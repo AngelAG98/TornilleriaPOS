@@ -11,7 +11,9 @@ from PySide6.QtGui import QColor, QShortcut, QKeySequence
 from PySide6.QtCore import Qt
 
 from views.nuevo_producto_window import NuevoProducto
+from views.ventas import VentasWindow
 from views.main_window import Ui_MainWindow
+
 from controllers.producto_controller import (
     obtener_productos,
     obtener_producto_por_codigo,
@@ -28,6 +30,7 @@ class MainWindow(QMainWindow):
 
         self.ui.actionNuevoProducto.triggered.connect(self.abrir_nuevo_producto)
         self.ui.actionEliminarProducto.triggered.connect(self.eliminar_producto)
+        self.ui.actionNuevaVenta.triggered.connect(self.abrir_ventas)
 
         self.ui.txtBuscar.textChanged.connect(self.buscar_producto)
 
@@ -42,6 +45,10 @@ class MainWindow(QMainWindow):
 
         if ventana.exec():
             self.cargar_productos()
+
+    def abrir_ventas(self):
+        self.ventana_ventas = VentasWindow()
+        self.ventana_ventas.show()
 
     def buscar_producto(self):
         texto = self.ui.txtBuscar.text().strip().lower()
