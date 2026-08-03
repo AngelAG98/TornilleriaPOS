@@ -2,11 +2,14 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QTableWidgetItem,
     QAbstractItemView,
-    QHeaderView
+    QHeaderView,
+    QMessageBox
 )
+from PySide6.QtGui import QShortcut, QKeySequence
 from PySide6.QtCore import Qt
 from views.ventas_window import Ui_MainWindow
 from controllers.producto_controller import obtener_producto_por_codigo
+from views.cambiar_cantidad import CambiarCantidad
 
 class VentasWindow(QMainWindow):
     def __init__(self):
@@ -18,6 +21,7 @@ class VentasWindow(QMainWindow):
         self.configurar_tabla()
         self.nueva_venta()
         self.conectar_eventos()
+        self.configurar_atajos()
 
     def configurar_tabla(self):
         self.ui.tblVenta.setColumnCount(5)
@@ -60,6 +64,18 @@ class VentasWindow(QMainWindow):
     def conectar_eventos(self):
         self.ui.txtCodigoVenta.returnPressed.connect(
             self.buscar_producto
+        )
+
+        self.ui.btnEliminar.clicked.connect(
+            self.eliminar_producto
+        )
+
+        self.ui.btnCantidad.clicked.connect(
+            self.cambiar_cantidad
+        )
+
+        self.ui.btnCancelar.clicked.connect(
+            self.cancelar_venta
         )
 
     def nueva_venta(self):
@@ -174,10 +190,109 @@ class VentasWindow(QMainWindow):
         )
 
     def eliminar_producto(self):
-        pass
+        filas = self.ui.tblVenta.selectionModel().selectedRows()
 
+        if not filas:
+            QMessageBox.information(
+                self,
+                "Eliminar producto",
+                "Selecciona un producto para eliminar."
+            )
+
+            self.ui.txtCodigoVenta.setFocus()
+            return
+
+        fila = filas[0].row()
+
+        self.ui.tblVenta.removeRow(fila)
+
+        self.actualizar_total()
+
+        self.ui.txtCodigoVenta.setFocus()
+
+    def cambiar_cantidad(self):
+        filas = self.ui.tblVenta.selectionModel().selectedRows()
+
+        if not filas:
+            QMessageBox.information(
+                self,
+                "Cambiar cantidad",
+                "Selecciona un producto."
+            )
+            return
+
+        fila = filas[0].row()
+
+        cantidad_actual = int(
+            self.ui.tblVenta.item(fila, 2).text()
+        )
+
+        ventana = CambiarCantidad(cantidad_actual)
+
+        if ventana.exec():
+            nueva_cantidad = ventana.obtener_cantidad()
+
+            texto_precio = self.ui.tblVenta.item(fila, 3).text()
+            precio = float(
+                texto_precio.replace("$", "").replace(",", "")
+            )
+
+            nuevo_importe = nueva_cantidad * precio
+
+            self.ui.tblVenta.item(fila, 2).setText(
+                str(nueva_cantidad)
+            )
+
+            self.ui.tblVenta.item(fila, 4).setText(
+                f"${nuevo_importe:.2f}"
+            )
+
+            self.actualizar_total()
+
+        self.ui.txtCodigoVenta.setFocus()
+    
     def cancelar_venta(self):
-        pass
+        if self.ui.tblVenta.rowCount() == 0:
+            self.ui.txtCodigoVenta.setFocus()
+            return
+
+        respuesta = QMessageBox.question(
+            self,
+            "Cancelar venta",
+            "¿Desea cancelar la venta actual?\n\n"
+            "Todos los productos del ticket serán eliminados.",
+            QMessageBox.StandardButton.Yes
+            | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
+        )
+
+        if respuesta == QMessageBox.StandardButton.Yes:
+            self.nueva_venta()
 
     def cobrar(self):
         pass
+
+    def configurar_atajos(self):
+        self.atajo_eliminar = QShortcut(
+            QKeySequence("Delete"),
+            self
+        )
+        self.atajo_eliminar.activated.connect(
+            self.eliminar_producto
+        )
+
+        self.atajo_cantidad = QShortcut(
+            QKeySequence("F2"),
+            self
+        )
+        self.atajo_cantidad.activated.connect(
+            self.cambiar_cantidad
+        )
+        self.atajo_cancelar = QShortcut(
+            QKeySequence("Esc"),
+            self
+        )
+
+        self.atajo_cancelar.activated.connect(
+            self.cancelar_venta
+        )
