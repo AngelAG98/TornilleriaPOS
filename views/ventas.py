@@ -6,12 +6,21 @@ from PySide6.QtWidgets import (
     QMessageBox
 )
 from PySide6.QtGui import QShortcut, QKeySequence
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from views.ventas_window import Ui_MainWindow
 from controllers.producto_controller import obtener_producto_por_codigo
+from controllers.venta_controller import (
+    obtener_siguiente_folio,
+    registrar_venta
+)
+
+
 from views.cambiar_cantidad import CambiarCantidad
 
+
 class VentasWindow(QMainWindow):
+    venta_registrada = Signal()
+
     def __init__(self):
         super().__init__()
 
@@ -78,9 +87,19 @@ class VentasWindow(QMainWindow):
             self.cancelar_venta
         )
 
+        self.ui.btnCobrar.clicked.connect(
+            self.cobrar
+        )
+
     def nueva_venta(self):
+        folio = obtener_siguiente_folio()
+
         self.ui.txtCodigoVenta.setFocus()
-        self.ui.lblFolioVenta.setText("Folio: 000001")
+
+        self.ui.lblFolioVenta.setText(
+            f"Folio: {folio:06d}"
+        )
+
         self.ui.lblTotalVenta.setText("$0.00")
         self.ui.tblVenta.setRowCount(0)
 
@@ -147,10 +166,17 @@ class VentasWindow(QMainWindow):
         cantidad = 1
         importe = cantidad * precio
 
+        item_codigo = QTableWidgetItem(codigo)
+
+        item_codigo.setData(
+            Qt.ItemDataRole.UserRole,
+            producto["id"]
+        )
+
         self.ui.tblVenta.setItem(
             fila,
             0,
-            QTableWidgetItem(codigo)
+            item_codigo
         )
 
         self.ui.tblVenta.setItem(
@@ -270,7 +296,48 @@ class VentasWindow(QMainWindow):
             self.nueva_venta()
 
     def cobrar(self):
-        pass
+        if self.ui.tblVenta.rowCount() == 0:
+            QMessageBox.information(
+                self,
+                "Cobrar venta",
+                "No hay productos en el ticket."
+            )
+            self.ui.txtCodigoVenta.setFocus()
+            return
+
+        productos = self.obtener_productos_ticket()
+
+        texto_total = self.ui.lblTotalVenta.text()
+        total = float(
+            texto_total.replace("$", "").replace(",", "")
+        )
+
+        folio = obtener_siguiente_folio()
+
+        try:
+            venta_id = registrar_venta(
+                folio,
+                total,
+                productos
+            )
+
+            QMessageBox.information(
+                self,
+                "Venta registrada",
+                f"La venta con folio {folio:06d} se registró correctamente."
+            )
+
+            self.venta_registrada.emit()
+            self.nueva_venta()
+
+        except Exception as error:
+            QMessageBox.critical(
+                self,
+                "Error al registrar la venta",
+                str(error)
+            )
+
+            self.ui.txtCodigoVenta.setFocus()
 
     def configurar_atajos(self):
         self.atajo_eliminar = QShortcut(
@@ -296,3 +363,36 @@ class VentasWindow(QMainWindow):
         self.atajo_cancelar.activated.connect(
             self.cancelar_venta
         )
+
+    def obtener_productos_ticket(self):
+        productos = []
+
+        for fila in range(self.ui.tblVenta.rowCount()):
+            item_codigo = self.ui.tblVenta.item(fila, 0)
+
+            producto_id = item_codigo.data(
+                Qt.ItemDataRole.UserRole
+            )
+
+            cantidad = int(
+                self.ui.tblVenta.item(fila, 2).text()
+            )
+
+            texto_precio = self.ui.tblVenta.item(fila, 3).text()
+            precio = float(
+                texto_precio.replace("$", "").replace(",", "")
+            )
+
+            texto_subtotal = self.ui.tblVenta.item(fila, 4).text()
+            subtotal = float(
+                texto_subtotal.replace("$", "").replace(",", "")
+            )
+
+            productos.append({
+                "producto_id": producto_id,
+                "cantidad": cantidad,
+                "precio": precio,
+                "subtotal": subtotal
+            })
+
+        return productos

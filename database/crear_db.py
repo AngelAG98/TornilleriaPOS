@@ -1,8 +1,11 @@
 from database.conexion import obtener_conexion
 
+
 def crear_tablas():
     conexion = obtener_conexion()
     cursor = conexion.cursor()
+
+    cursor.execute("PRAGMA foreign_keys = ON;")
 
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS productos (
@@ -25,10 +28,38 @@ def crear_tablas():
     );
     """)
 
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS ventas (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        folio INTEGER NOT NULL UNIQUE,
+        fecha TEXT NOT NULL,
+        total REAL NOT NULL,
+        estado TEXT NOT NULL DEFAULT 'COMPLETADA'
+    );
+    """)
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS detalle_ventas (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        venta_id INTEGER NOT NULL,
+        producto_id INTEGER NOT NULL,
+        cantidad INTEGER NOT NULL,
+        precio REAL NOT NULL,
+        subtotal REAL NOT NULL,
+
+        FOREIGN KEY (venta_id)
+            REFERENCES ventas(id),
+
+        FOREIGN KEY (producto_id)
+            REFERENCES productos(id)
+    );
+    """)
+
     conexion.commit()
     conexion.close()
 
     print("✅ Base de datos creada correctamente.")
+
 
 if __name__ == "__main__":
     crear_tablas()

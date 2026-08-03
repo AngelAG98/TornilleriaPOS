@@ -48,6 +48,11 @@ class MainWindow(QMainWindow):
 
     def abrir_ventas(self):
         self.ventana_ventas = VentasWindow()
+
+        self.ventana_ventas.venta_registrada.connect(
+            self.cargar_productos
+        )
+
         self.ventana_ventas.show()
 
     def buscar_producto(self):
