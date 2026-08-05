@@ -22,6 +22,27 @@ def obtener_ventas():
 
     return ventas
 
+def obtener_venta(venta_id):
+    conexion = obtener_conexion()
+    cursor = conexion.cursor()
+
+    cursor.execute("""
+        SELECT
+            id,
+            folio,
+            fecha,
+            total,
+            estado
+        FROM ventas
+        WHERE id = ?
+    """, (venta_id,))
+
+    venta = cursor.fetchone()
+
+    conexion.close()
+
+    return venta
+
 def obtener_detalle_venta(venta_id):
     conexion = obtener_conexion()
     cursor = conexion.cursor()
