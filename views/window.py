@@ -13,6 +13,7 @@ from PySide6.QtCore import Qt
 from views.nuevo_producto_window import NuevoProducto
 from views.ventas import VentasWindow
 from views.main_window import Ui_MainWindow
+from views.historial_window import HistorialWindow
 
 from controllers.producto_controller import (
     obtener_productos,
@@ -32,6 +33,10 @@ class MainWindow(QMainWindow):
         self.ui.actionEliminarProducto.triggered.connect(self.eliminar_producto)
         self.ui.actionNuevaVenta.triggered.connect(self.abrir_ventas)
 
+        self.ui.actionHistorial_de_ventas.triggered.connect(
+            self.abrir_historial
+        )
+
         self.ui.txtBuscar.textChanged.connect(self.buscar_producto)
 
         self.ui.tblProductos.cellDoubleClicked.connect(self.editar_producto)
@@ -47,6 +52,14 @@ class MainWindow(QMainWindow):
             self.cargar_productos()
 
     def abrir_ventas(self):
+        if (
+            hasattr(self, "ventana_ventas")
+            and self.ventana_ventas.isVisible()
+        ):
+            self.ventana_ventas.raise_()
+            self.ventana_ventas.activateWindow()
+            return
+
         self.ventana_ventas = VentasWindow()
 
         self.ventana_ventas.venta_registrada.connect(
@@ -360,3 +373,24 @@ class MainWindow(QMainWindow):
             return
 
         self.editar_producto(fila, 0)
+
+    def closeEvent(self, event):
+        if (
+            hasattr(self, "ventana_ventas")
+            and self.ventana_ventas.isVisible()
+        ):
+            self.ventana_ventas.close()
+
+        event.accept()
+
+    def abrir_historial(self):
+        if (
+            hasattr(self, "ventana_historial")
+            and self.ventana_historial.isVisible()
+        ):
+            self.ventana_historial.raise_()
+            self.ventana_historial.activateWindow()
+            return
+
+        self.ventana_historial = HistorialWindow()
+        self.ventana_historial.show()

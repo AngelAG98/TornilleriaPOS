@@ -214,6 +214,7 @@
      <string>Ventas</string>
     </property>
     <addaction name="actionNuevaVenta"/>
+    <addaction name="actionHistorial_de_ventas"/>
    </widget>
    <widget class="QMenu" name="menuCompras">
     <property name="title">
@@ -257,6 +258,11 @@
   <action name="actionNuevaVenta">
    <property name="text">
     <string>Nueva Venta</string>
+   </property>
+  </action>
+  <action name="actionHistorial_de_ventas">
+   <property name="text">
+    <string>Historial de ventas</string>
    </property>
   </action>
  </widget>

@@ -6,7 +6,7 @@ from PySide6.QtWidgets import (
     QMessageBox
 )
 from PySide6.QtGui import QShortcut, QKeySequence
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt, Signal, QTimer
 from views.ventas_window import Ui_MainWindow
 from controllers.producto_controller import obtener_producto_por_codigo
 from controllers.venta_controller import (
@@ -89,6 +89,10 @@ class VentasWindow(QMainWindow):
 
         self.ui.btnCobrar.clicked.connect(
             self.cobrar
+        )
+
+        self.ui.tblVenta.cellDoubleClicked.connect(
+            self.cambiar_cantidad_desde_fila
         )
 
     def nueva_venta(self):
@@ -330,6 +334,11 @@ class VentasWindow(QMainWindow):
             self.venta_registrada.emit()
             self.nueva_venta()
 
+            QTimer.singleShot(
+                0,
+                self.ui.txtCodigoVenta.setFocus
+            )
+
         except Exception as error:
             QMessageBox.critical(
                 self,
@@ -396,3 +405,27 @@ class VentasWindow(QMainWindow):
             })
 
         return productos
+
+    def closeEvent(self, event):
+        if self.ui.tblVenta.rowCount() == 0:
+            event.accept()
+            return
+
+        respuesta = QMessageBox.question(
+            self,
+            "Cerrar punto de venta",
+            "La venta actual contiene productos.\n\n"
+            "¿Desea cerrar la ventana y perder el ticket?",
+            QMessageBox.StandardButton.Yes
+            | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
+        )
+
+        if respuesta == QMessageBox.StandardButton.Yes:
+            event.accept()
+        else:
+            event.ignore()
+
+    def cambiar_cantidad_desde_fila(self, fila, columna):
+        self.ui.tblVenta.selectRow(fila)
+        self.cambiar_cantidad()

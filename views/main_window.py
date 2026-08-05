@@ -34,6 +34,8 @@ class Ui_MainWindow(object):
         self.actionEliminarProducto.setObjectName(u"actionEliminarProducto")
         self.actionNuevaVenta = QAction(MainWindow)
         self.actionNuevaVenta.setObjectName(u"actionNuevaVenta")
+        self.actionHistorial_de_ventas = QAction(MainWindow)
+        self.actionHistorial_de_ventas.setObjectName(u"actionHistorial_de_ventas")
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.gridLayout = QGridLayout(self.centralwidget)
@@ -143,6 +145,7 @@ class Ui_MainWindow(object):
         self.menuInventario.addAction(self.actionNuevoProducto)
         self.menuInventario.addAction(self.actionEliminarProducto)
         self.menuVentas.addAction(self.actionNuevaVenta)
+        self.menuVentas.addAction(self.actionHistorial_de_ventas)
 
         self.retranslateUi(MainWindow)
 
@@ -154,6 +157,7 @@ class Ui_MainWindow(object):
         self.actionNuevoProducto.setText(QCoreApplication.translate("MainWindow", u"Nuevo Producto", None))
         self.actionEliminarProducto.setText(QCoreApplication.translate("MainWindow", u"Eliminar Producto", None))
         self.actionNuevaVenta.setText(QCoreApplication.translate("MainWindow", u"Nueva Venta", None))
+        self.actionHistorial_de_ventas.setText(QCoreApplication.translate("MainWindow", u"Historial de ventas", None))
         self.lblBuscar.setText(QCoreApplication.translate("MainWindow", u"Buscar:", None))
         self.txtBuscar.setPlaceholderText(QCoreApplication.translate("MainWindow", u"Buscar por c\u00f3digo, nombre o c\u00f3digo de barras...", None))
         ___qtablewidgetitem = self.tblProductos.horizontalHeaderItem(0)
