@@ -221,15 +221,15 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_4 = QHBoxLayout()
         self.horizontalLayout_4.setObjectName(u"horizontalLayout_4")
-        self.lblTextoTotal = QLabel(self.verticalLayoutWidget_3)
-        self.lblTextoTotal.setObjectName(u"lblTextoTotal")
+        self.lblTotalVenta = QLabel(self.verticalLayoutWidget_3)
+        self.lblTotalVenta.setObjectName(u"lblTotalVenta")
         font2 = QFont()
         font2.setFamilies([u"Lato Semibold"])
         font2.setPointSize(14)
         font2.setBold(True)
-        self.lblTextoTotal.setFont(font2)
+        self.lblTotalVenta.setFont(font2)
 
-        self.horizontalLayout_4.addWidget(self.lblTextoTotal)
+        self.horizontalLayout_4.addWidget(self.lblTotalVenta)
 
         self.horizontalSpacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -288,6 +288,6 @@ class Ui_MainWindow(object):
         ___qtablewidgetitem8.setText(QCoreApplication.translate("MainWindow", u"Precio", None))
         ___qtablewidgetitem9 = self.tblDetalleVenta.horizontalHeaderItem(4)
         ___qtablewidgetitem9.setText(QCoreApplication.translate("MainWindow", u"Subtotal", None))
-        self.lblTextoTotal.setText(QCoreApplication.translate("MainWindow", u"TOTAL:", None))
+        self.lblTotalVenta.setText(QCoreApplication.translate("MainWindow", u"TOTAL:", None))
     # retranslateUi
 
