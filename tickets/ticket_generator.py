@@ -1,5 +1,9 @@
 from datetime import datetime
 
+import os
+import subprocess
+import sys
+
 from reportlab.lib.units import mm
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen import canvas
@@ -8,7 +12,6 @@ from controllers.historial_controller import (
     obtener_venta,
     obtener_detalle_venta,
 )
-
 
 ANCHO_TICKET = 80 * mm
 MARGEN_X = 5 * mm
@@ -272,6 +275,17 @@ def calcular_alto_ticket(productos):
 
     return alto
 
+def abrir_archivo(ruta):
+    ruta_absoluta = os.path.abspath(ruta)
+
+    if sys.platform == "win32":
+        os.startfile(ruta_absoluta)
+
+    elif sys.platform == "darwin":
+        subprocess.Popen(["open", ruta_absoluta])
+
+    else:
+        subprocess.Popen(["xdg-open", ruta_absoluta])
 
 def generar_ticket(venta_id):
     venta = obtener_venta(venta_id)
@@ -321,6 +335,8 @@ def generar_ticket(venta_id):
 
     ticket.pie()
     ticket.guardar()
+
+    abrir_archivo(ruta_salida)
 
     return ruta_salida
 
