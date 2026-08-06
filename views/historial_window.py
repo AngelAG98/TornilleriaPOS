@@ -11,6 +11,7 @@ from controllers.historial_controller import (
 )
 from views.historial import Ui_MainWindow
 from datetime import datetime
+from tickets.ticket_generator import generar_ticket
 
 class HistorialWindow(QMainWindow):
     def __init__(self):
@@ -50,6 +51,10 @@ class HistorialWindow(QMainWindow):
                 )
         self.ui.txtBuscarVenta.textChanged.connect(
             self.buscar_venta
+        )
+
+        self.ui.btnReimprimir.clicked.connect(
+            self.reimprimir_ticket
         )
         self.cargar_ventas()
         
@@ -220,6 +225,17 @@ class HistorialWindow(QMainWindow):
         self.ui.lblTotalVenta.setText(
             f"TOTAL: {total}"
         )
+
+    def reimprimir_ticket(self):
+        fila = self.ui.tblVentas.currentRow()
+
+        if fila < 0:
+            return
+
+        item = self.ui.tblVentas.item(fila, 0)
+        venta_id = item.data(Qt.UserRole)
+
+        generar_ticket(venta_id)
 
     def buscar_venta(self):
         texto = self.ui.txtBuscarVenta.text().strip()

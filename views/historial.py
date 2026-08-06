@@ -17,8 +17,9 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QComboBox, QFormLayout, QFrame,
     QHBoxLayout, QHeaderView, QLabel, QLayout,
-    QLineEdit, QMainWindow, QSizePolicy, QSpacerItem,
-    QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
+    QLineEdit, QMainWindow, QPushButton, QSizePolicy,
+    QSpacerItem, QTableWidget, QTableWidgetItem, QVBoxLayout,
+    QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
@@ -235,6 +236,11 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_4.addItem(self.horizontalSpacer)
 
+        self.btnReimprimir = QPushButton(self.verticalLayoutWidget_3)
+        self.btnReimprimir.setObjectName(u"btnReimprimir")
+
+        self.horizontalLayout_4.addWidget(self.btnReimprimir)
+
 
         self.verticalLayout_3.addLayout(self.horizontalLayout_4)
 
@@ -289,5 +295,6 @@ class Ui_MainWindow(object):
         ___qtablewidgetitem9 = self.tblDetalleVenta.horizontalHeaderItem(4)
         ___qtablewidgetitem9.setText(QCoreApplication.translate("MainWindow", u"Subtotal", None))
         self.lblTotalVenta.setText(QCoreApplication.translate("MainWindow", u"TOTAL:", None))
+        self.btnReimprimir.setText(QCoreApplication.translate("MainWindow", u"Reimprimir Ticket", None))
     # retranslateUi
 

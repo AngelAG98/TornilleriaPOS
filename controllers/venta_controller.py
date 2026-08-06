@@ -1,5 +1,6 @@
 from database.conexion import obtener_conexion
 from datetime import datetime
+from tickets.ticket_generator import generar_ticket
 
 def obtener_siguiente_folio():
     conexion = obtener_conexion()
@@ -116,6 +117,8 @@ def registrar_venta(folio, total, productos):
         )
 
         conexion.commit()
+
+        generar_ticket(venta_id)
 
         return venta_id
 
