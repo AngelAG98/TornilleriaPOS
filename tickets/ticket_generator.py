@@ -278,14 +278,33 @@ def calcular_alto_ticket(productos):
 def abrir_archivo(ruta):
     ruta_absoluta = os.path.abspath(ruta)
 
-    if sys.platform == "win32":
-        os.startfile(ruta_absoluta)
+    try:
+        if sys.platform == "win32":
+            os.startfile(ruta_absoluta)
 
-    elif sys.platform == "darwin":
-        subprocess.Popen(["open", ruta_absoluta])
+        elif sys.platform == "darwin":
+            subprocess.Popen(["open", ruta_absoluta])
 
-    else:
-        subprocess.Popen(["xdg-open", ruta_absoluta])
+        else:
+            subprocess.Popen(["xdg-open", ruta_absoluta])
+
+    except Exception as e:
+        print(f"No fue posible abrir el ticket: {e}")
+
+def imprimir_archivo(ruta):
+    ruta_absoluta = os.path.abspath(ruta)
+
+    try:
+        if sys.platform == "win32":
+            os.startfile(ruta_absoluta, "print")
+        else:
+            subprocess.run(
+                ["lp", ruta_absoluta],
+                check=True
+            )
+
+    except Exception as e:
+        print(f"No fue posible imprimir el ticket: {e}")
 
 def generar_ticket(venta_id):
     venta = obtener_venta(venta_id)
@@ -336,6 +355,7 @@ def generar_ticket(venta_id):
     ticket.pie()
     ticket.guardar()
 
+    imprimir_archivo(ruta_salida)
     abrir_archivo(ruta_salida)
 
     return ruta_salida
