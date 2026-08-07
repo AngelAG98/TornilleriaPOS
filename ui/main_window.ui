@@ -225,6 +225,7 @@
     <property name="title">
      <string>Reportes</string>
     </property>
+    <addaction name="actionVer_Reportes"/>
    </widget>
    <widget class="QMenu" name="menuConfiguracion">
     <property name="title">
@@ -263,6 +264,11 @@
   <action name="actionHistorial_de_ventas">
    <property name="text">
     <string>Historial de ventas</string>
+   </property>
+  </action>
+  <action name="actionVer_Reportes">
+   <property name="text">
+    <string>Ver Reportes</string>
    </property>
   </action>
  </widget>

@@ -14,6 +14,7 @@ from views.nuevo_producto_window import NuevoProducto
 from views.ventas import VentasWindow
 from views.main_window import Ui_MainWindow
 from views.historial_window import HistorialWindow
+from views.reportes_window import ReportesWindow
 
 from controllers.producto_controller import (
     obtener_productos,
@@ -35,6 +36,10 @@ class MainWindow(QMainWindow):
 
         self.ui.actionHistorial_de_ventas.triggered.connect(
             self.abrir_historial
+        )
+
+        self.ui.actionVer_Reportes.triggered.connect(
+            self.abrir_reportes
         )
 
         self.ui.txtBuscar.textChanged.connect(self.buscar_producto)
@@ -394,3 +399,7 @@ class MainWindow(QMainWindow):
 
         self.ventana_historial = HistorialWindow()
         self.ventana_historial.show()
+
+    def abrir_reportes(self):
+        self.ventana_reportes = ReportesWindow()
+        self.ventana_reportes.show()
