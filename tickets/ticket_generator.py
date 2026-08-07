@@ -306,7 +306,11 @@ def imprimir_archivo(ruta):
     except Exception as e:
         print(f"No fue posible imprimir el ticket: {e}")
 
-def generar_ticket(venta_id):
+def generar_ticket(
+    venta_id,
+    imprimir=False,
+    abrir=False
+):
     venta = obtener_venta(venta_id)
 
     if venta is None:
@@ -355,11 +359,13 @@ def generar_ticket(venta_id):
     ticket.pie()
     ticket.guardar()
 
-    imprimir_archivo(ruta_salida)
-    abrir_archivo(ruta_salida)
+    if imprimir:
+        imprimir_archivo(ruta_salida)
+
+    if abrir:
+        abrir_archivo(ruta_salida)
 
     return ruta_salida
-
 
 if __name__ == "__main__":
     ruta = generar_ticket(3)

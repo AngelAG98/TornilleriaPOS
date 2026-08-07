@@ -118,7 +118,11 @@ def registrar_venta(folio, total, productos):
 
         conexion.commit()
 
-        generar_ticket(venta_id)
+        generar_ticket(
+            venta_id,
+            imprimir=True,
+            abrir=True
+        )
 
         return venta_id
 

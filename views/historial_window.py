@@ -235,7 +235,11 @@ class HistorialWindow(QMainWindow):
         item = self.ui.tblVentas.item(fila, 0)
         venta_id = item.data(Qt.UserRole)
 
-        generar_ticket(venta_id)
+        generar_ticket(
+            venta_id,
+            imprimir=True,
+            abrir=True
+        )
 
     def buscar_venta(self):
         texto = self.ui.txtBuscarVenta.text().strip()
