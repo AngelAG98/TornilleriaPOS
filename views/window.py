@@ -16,6 +16,7 @@ from views.main_window import Ui_MainWindow
 from views.historial_window import HistorialWindow
 from views.reportes_window import ReportesWindow
 from views.compras_window import ComprasWindow
+from views.historial_compras_window import HistorialComprasWindow
 
 from controllers.producto_controller import (
     obtener_productos,
@@ -43,6 +44,9 @@ class MainWindow(QMainWindow):
         self.ui.txtBuscar.textChanged.connect(self.buscar_producto)
 
         self.ui.tblProductos.cellDoubleClicked.connect(self.editar_producto)
+        self.ui.actionHistorial_Compras.triggered.connect(
+            self.abrir_historial_compras
+        )
         
         self.configurar_tabla()
         self.cargar_productos()
@@ -390,6 +394,12 @@ class MainWindow(QMainWindow):
         ):
             self.ventana_compras.close()
 
+        if (
+            hasattr(self, "ventana_historial_compras")
+            and self.ventana_historial_compras.isVisible()
+        ):
+            self.ventana_historial_compras.close()
+
         event.accept()
 
     def abrir_historial(self):
@@ -416,3 +426,15 @@ class MainWindow(QMainWindow):
 
         self.ventana_compras = ComprasWindow()
         self.ventana_compras.show()
+
+    def abrir_historial_compras(self):
+        if (
+            hasattr(self, "ventana_historial_compras")
+            and self.ventana_historial_compras.isVisible()
+        ):
+            self.ventana_historial_compras.raise_()
+            self.ventana_historial_compras.activateWindow()
+            return
+
+        self.ventana_historial_compras = HistorialComprasWindow()
+        self.ventana_historial_compras.show()

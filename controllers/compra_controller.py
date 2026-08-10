@@ -152,9 +152,86 @@ def registrar_compra(folio, proveedor, total, productos):
 
         return compra_id
 
+
     except Exception:
         conexion.rollback()
         raise
 
     finally:
         conexion.close()
+
+def obtener_compras():
+    conexion = obtener_conexion()
+    cursor = conexion.cursor()
+
+    cursor.execute("""
+        SELECT
+            id,
+            folio,
+            fecha,
+            proveedor,
+            total,
+            estado
+        FROM compras
+        ORDER BY fecha DESC
+    """)
+
+    compras = cursor.fetchall()
+
+    conexion.close()
+
+    return compras
+
+def obtener_detalle_compra(compra_id):
+    conexion = obtener_conexion()
+    cursor = conexion.cursor()
+
+    cursor.execute("""
+        SELECT
+            detalle_compras.id,
+            detalle_compras.producto_id,
+            productos.codigo,
+            productos.descripcion,
+            detalle_compras.cantidad,
+            detalle_compras.costo,
+            detalle_compras.subtotal
+        FROM detalle_compras
+        INNER JOIN productos
+            ON productos.id = detalle_compras.producto_id
+        WHERE detalle_compras.compra_id = ?
+        ORDER BY detalle_compras.id
+    """, (
+        compra_id,
+    ))
+
+    productos = cursor.fetchall()
+
+    conexion.close()
+
+    return productos
+
+def obtener_compras_por_fechas(fecha_desde, fecha_hasta):
+    conexion = obtener_conexion()
+    cursor = conexion.cursor()
+
+    cursor.execute("""
+        SELECT
+            id,
+            folio,
+            fecha,
+            proveedor,
+            total,
+            estado
+        FROM compras
+        WHERE DATE(fecha) BETWEEN DATE(?) AND DATE(?)
+        ORDER BY fecha DESC
+    """, (
+        fecha_desde,
+        fecha_hasta
+    ))
+
+    compras = cursor.fetchall()
+
+    conexion.close()
+
+    return compras
