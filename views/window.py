@@ -15,6 +15,7 @@ from views.ventas import VentasWindow
 from views.main_window import Ui_MainWindow
 from views.historial_window import HistorialWindow
 from views.reportes_window import ReportesWindow
+from views.compras_window import ComprasWindow
 
 from controllers.producto_controller import (
     obtener_productos,
@@ -33,14 +34,11 @@ class MainWindow(QMainWindow):
         self.ui.actionNuevoProducto.triggered.connect(self.abrir_nuevo_producto)
         self.ui.actionEliminarProducto.triggered.connect(self.eliminar_producto)
         self.ui.actionNuevaVenta.triggered.connect(self.abrir_ventas)
+        self.ui.actionIngresar_Compra.triggered.connect(self.abrir_compras)
 
-        self.ui.actionHistorial_de_ventas.triggered.connect(
-            self.abrir_historial
-        )
+        self.ui.actionHistorial_de_ventas.triggered.connect(self.abrir_historial)
 
-        self.ui.actionVer_Reportes.triggered.connect(
-            self.abrir_reportes
-        )
+        self.ui.actionVer_Reportes.triggered.connect(self.abrir_reportes)
 
         self.ui.txtBuscar.textChanged.connect(self.buscar_producto)
 
@@ -386,6 +384,12 @@ class MainWindow(QMainWindow):
         ):
             self.ventana_ventas.close()
 
+        if (
+            hasattr(self, "ventana_compras")
+            and self.ventana_compras.isVisible()
+        ):
+            self.ventana_compras.close()
+
         event.accept()
 
     def abrir_historial(self):
@@ -403,3 +407,12 @@ class MainWindow(QMainWindow):
     def abrir_reportes(self):
         self.ventana_reportes = ReportesWindow()
         self.ventana_reportes.show()
+
+    def abrir_compras(self):
+        if hasattr(self, "ventana_compras") and self.ventana_compras.isVisible():
+            self.ventana_compras.raise_()
+            self.ventana_compras.activateWindow()
+            return
+
+        self.ventana_compras = ComprasWindow()
+        self.ventana_compras.show()

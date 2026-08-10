@@ -26,7 +26,7 @@ class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(1200, 700)
+        MainWindow.resize(900, 700)
         MainWindow.setMinimumSize(QSize(900, 600))
         self.actionNuevoProducto = QAction(MainWindow)
         self.actionNuevoProducto.setObjectName(u"actionNuevoProducto")
@@ -38,6 +38,8 @@ class Ui_MainWindow(object):
         self.actionHistorial_de_ventas.setObjectName(u"actionHistorial_de_ventas")
         self.actionVer_Reportes = QAction(MainWindow)
         self.actionVer_Reportes.setObjectName(u"actionVer_Reportes")
+        self.actionIngresar_Compra = QAction(MainWindow)
+        self.actionIngresar_Compra.setObjectName(u"actionIngresar_Compra")
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.gridLayout = QGridLayout(self.centralwidget)
@@ -117,7 +119,7 @@ class Ui_MainWindow(object):
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QMenuBar(MainWindow)
         self.menubar.setObjectName(u"menubar")
-        self.menubar.setGeometry(QRect(0, 0, 1200, 23))
+        self.menubar.setGeometry(QRect(0, 0, 900, 23))
         self.menuArchivo = QMenu(self.menubar)
         self.menuArchivo.setObjectName(u"menuArchivo")
         self.menuInventario = QMenu(self.menubar)
@@ -148,6 +150,7 @@ class Ui_MainWindow(object):
         self.menuInventario.addAction(self.actionEliminarProducto)
         self.menuVentas.addAction(self.actionNuevaVenta)
         self.menuVentas.addAction(self.actionHistorial_de_ventas)
+        self.menuCompras.addAction(self.actionIngresar_Compra)
         self.menuReportes.addAction(self.actionVer_Reportes)
 
         self.retranslateUi(MainWindow)
@@ -162,6 +165,7 @@ class Ui_MainWindow(object):
         self.actionNuevaVenta.setText(QCoreApplication.translate("MainWindow", u"Nueva Venta", None))
         self.actionHistorial_de_ventas.setText(QCoreApplication.translate("MainWindow", u"Historial de ventas", None))
         self.actionVer_Reportes.setText(QCoreApplication.translate("MainWindow", u"Ver Reportes", None))
+        self.actionIngresar_Compra.setText(QCoreApplication.translate("MainWindow", u"Ingresar Compra", None))
         self.lblBuscar.setText(QCoreApplication.translate("MainWindow", u"Buscar:", None))
         self.txtBuscar.setPlaceholderText(QCoreApplication.translate("MainWindow", u"Buscar por c\u00f3digo, nombre o c\u00f3digo de barras...", None))
         ___qtablewidgetitem = self.tblProductos.horizontalHeaderItem(0)

@@ -38,7 +38,7 @@ def obtener_producto_por_codigo(codigo):
     cursor.execute("""
         SELECT *
         FROM productos
-        WHERE codigo = ?
+        WHERE LOWER(codigo) = LOWER(?)
     """, (codigo,))
 
     producto = cursor.fetchone()

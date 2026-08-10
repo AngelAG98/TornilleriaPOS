@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1200</width>
+    <width>900</width>
     <height>700</height>
    </rect>
   </property>
@@ -193,7 +193,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1200</width>
+     <width>900</width>
      <height>23</height>
     </rect>
    </property>
@@ -220,6 +220,7 @@
     <property name="title">
      <string>Compras</string>
     </property>
+    <addaction name="actionIngresar_Compra"/>
    </widget>
    <widget class="QMenu" name="menuReportes">
     <property name="title">
@@ -269,6 +270,11 @@
   <action name="actionVer_Reportes">
    <property name="text">
     <string>Ver Reportes</string>
+   </property>
+  </action>
+  <action name="actionIngresar_Compra">
+   <property name="text">
+    <string>Ingresar Compra</string>
    </property>
   </action>
  </widget>

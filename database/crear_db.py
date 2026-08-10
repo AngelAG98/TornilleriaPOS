@@ -55,6 +55,34 @@ def crear_tablas():
     );
     """)
 
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS compras (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        folio INTEGER NOT NULL UNIQUE,
+        fecha TEXT NOT NULL,
+        proveedor TEXT,
+        total REAL NOT NULL,
+        estado TEXT NOT NULL DEFAULT 'COMPLETADA'
+    );
+    """)
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS detalle_compras (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        compra_id INTEGER NOT NULL,
+        producto_id INTEGER NOT NULL,
+        cantidad INTEGER NOT NULL,
+        costo REAL NOT NULL,
+        subtotal REAL NOT NULL,
+
+        FOREIGN KEY (compra_id)
+            REFERENCES compras(id),
+
+        FOREIGN KEY (producto_id)
+            REFERENCES productos(id)
+    );
+    """)
+    
     conexion.commit()
     conexion.close()
 
