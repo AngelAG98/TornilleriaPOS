@@ -23,10 +23,10 @@ class Ui_Dialog(object):
     def setupUi(self, Dialog):
         if not Dialog.objectName():
             Dialog.setObjectName(u"Dialog")
-        Dialog.resize(658, 441)
+        Dialog.resize(823, 441)
         self.verticalLayoutWidget = QWidget(Dialog)
         self.verticalLayoutWidget.setObjectName(u"verticalLayoutWidget")
-        self.verticalLayoutWidget.setGeometry(QRect(10, 9, 641, 22))
+        self.verticalLayoutWidget.setGeometry(QRect(10, 9, 801, 22))
         self.verticalLayout = QVBoxLayout(self.verticalLayoutWidget)
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.verticalLayout.setContentsMargins(0, 0, 0, 0)
@@ -78,7 +78,7 @@ class Ui_Dialog(object):
 
         self.verticalLayoutWidget_3 = QWidget(Dialog)
         self.verticalLayoutWidget_3.setObjectName(u"verticalLayoutWidget_3")
-        self.verticalLayoutWidget_3.setGeometry(QRect(10, 100, 641, 241))
+        self.verticalLayoutWidget_3.setGeometry(QRect(10, 100, 801, 241))
         self.verticalLayout_2 = QVBoxLayout(self.verticalLayoutWidget_3)
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
         self.verticalLayout_2.setContentsMargins(0, 0, 0, 0)
@@ -101,30 +101,22 @@ class Ui_Dialog(object):
 
         self.verticalLayoutWidget_4 = QWidget(Dialog)
         self.verticalLayoutWidget_4.setObjectName(u"verticalLayoutWidget_4")
-        self.verticalLayoutWidget_4.setGeometry(QRect(490, 360, 161, 41))
+        self.verticalLayoutWidget_4.setGeometry(QRect(635, 360, 171, 41))
         self.gridLayout_2 = QGridLayout(self.verticalLayoutWidget_4)
         self.gridLayout_2.setObjectName(u"gridLayout_2")
         self.gridLayout_2.setContentsMargins(0, 0, 0, 0)
-        self.label_5 = QLabel(self.verticalLayoutWidget_4)
-        self.label_5.setObjectName(u"label_5")
-        font1 = QFont()
-        font1.setBold(True)
-        self.label_5.setFont(font1)
-
-        self.gridLayout_2.addWidget(self.label_5, 0, 0, 1, 1)
-
         self.lblTotalCompra = QLabel(self.verticalLayoutWidget_4)
         self.lblTotalCompra.setObjectName(u"lblTotalCompra")
-        font2 = QFont()
-        font2.setPointSize(14)
-        font2.setBold(True)
-        self.lblTotalCompra.setFont(font2)
+        font1 = QFont()
+        font1.setPointSize(14)
+        font1.setBold(True)
+        self.lblTotalCompra.setFont(font1)
 
-        self.gridLayout_2.addWidget(self.lblTotalCompra, 0, 1, 1, 1)
+        self.gridLayout_2.addWidget(self.lblTotalCompra, 0, 0, 1, 1)
 
         self.btnCerrar = QPushButton(Dialog)
         self.btnCerrar.setObjectName(u"btnCerrar")
-        self.btnCerrar.setGeometry(QRect(560, 410, 94, 26))
+        self.btnCerrar.setGeometry(QRect(720, 410, 94, 26))
 
         self.retranslateUi(Dialog)
 
@@ -150,7 +142,6 @@ class Ui_Dialog(object):
         ___qtablewidgetitem3.setText(QCoreApplication.translate("Dialog", u"Costo", None))
         ___qtablewidgetitem4 = self.tblDetalleCompra.horizontalHeaderItem(4)
         ___qtablewidgetitem4.setText(QCoreApplication.translate("Dialog", u"Subtotal", None))
-        self.label_5.setText(QCoreApplication.translate("Dialog", u"TOTAL:", None))
         self.lblTotalCompra.setText(QCoreApplication.translate("Dialog", u"00000", None))
         self.btnCerrar.setText(QCoreApplication.translate("Dialog", u"Cerrar", None))
     # retranslateUi

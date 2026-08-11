@@ -192,6 +192,11 @@ def obtener_detalle_compra(compra_id):
             detalle_compras.producto_id,
             productos.codigo,
             productos.descripcion,
+            productos.cabeza,
+            productos.rosca,
+            productos.diametro,
+            productos.largo,
+            productos.material,
             detalle_compras.cantidad,
             detalle_compras.costo,
             detalle_compras.subtotal

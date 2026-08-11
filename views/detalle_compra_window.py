@@ -108,11 +108,33 @@ class DetalleCompraWindow(QDialog):
                 )
             )
 
+            partes_descripcion = [
+                producto["descripcion"],
+                producto["cabeza"],
+                producto["rosca"],
+                producto["diametro"],
+            ]
+
+            if producto["largo"]:
+                partes_descripcion.append(
+                    f'x {producto["largo"]}'
+                )
+
+            partes_descripcion.append(
+                producto["material"]
+            )
+
+            descripcion_completa = " ".join(
+                str(parte).strip()
+                for parte in partes_descripcion
+                if parte and str(parte).strip()
+            )
+
             self.ui.tblDetalleCompra.setItem(
                 fila,
                 1,
                 QTableWidgetItem(
-                    producto["descripcion"]
+                    descripcion_completa
                 )
             )
 

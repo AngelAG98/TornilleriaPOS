@@ -17,6 +17,7 @@ from views.historial_window import HistorialWindow
 from views.reportes_window import ReportesWindow
 from views.compras_window import ComprasWindow
 from views.historial_compras_window import HistorialComprasWindow
+from views.etiquetas_window import EtiquetasWindow
 
 from controllers.producto_controller import (
     obtener_productos,
@@ -46,6 +47,10 @@ class MainWindow(QMainWindow):
         self.ui.tblProductos.cellDoubleClicked.connect(self.editar_producto)
         self.ui.actionHistorial_Compras.triggered.connect(
             self.abrir_historial_compras
+        )
+
+        self.ui.actionImprimir_Etiquetas.triggered.connect(
+            self.abrir_etiquetas
         )
         
         self.configurar_tabla()
@@ -400,6 +405,12 @@ class MainWindow(QMainWindow):
         ):
             self.ventana_historial_compras.close()
 
+        if (
+            hasattr(self, "ventana_etiquetas")
+            and self.ventana_etiquetas.isVisible()
+        ):
+            self.ventana_etiquetas.close()
+
         event.accept()
 
     def abrir_historial(self):
@@ -438,3 +449,15 @@ class MainWindow(QMainWindow):
 
         self.ventana_historial_compras = HistorialComprasWindow()
         self.ventana_historial_compras.show()
+
+    def abrir_etiquetas(self):
+        if (
+            hasattr(self, "ventana_etiquetas")
+            and self.ventana_etiquetas.isVisible()
+        ):
+            self.ventana_etiquetas.raise_()
+            self.ventana_etiquetas.activateWindow()
+            return
+
+        self.ventana_etiquetas = EtiquetasWindow()
+        self.ventana_etiquetas.show()

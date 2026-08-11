@@ -201,6 +201,7 @@
     <property name="title">
      <string>Archivo</string>
     </property>
+    <addaction name="actionImprimir_Etiquetas"/>
    </widget>
    <widget class="QMenu" name="menuInventario">
     <property name="title">
@@ -281,6 +282,11 @@
   <action name="actionHistorial_Compras">
    <property name="text">
     <string>Historial de Compras</string>
+   </property>
+  </action>
+  <action name="actionImprimir_Etiquetas">
+   <property name="text">
+    <string>Imprimir Etiquetas</string>
    </property>
   </action>
  </widget>
