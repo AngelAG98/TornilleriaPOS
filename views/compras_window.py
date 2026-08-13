@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPushButton
 )
+from PySide6.QtCore import Signal
 
 from views.compras import Ui_MainWindow
 from controllers.compra_controller import obtener_siguiente_folio_compra
@@ -18,6 +19,7 @@ from controllers.compra_controller import registrar_compra
 from views.cambiar_cantidad import CambiarCantidad
 
 class ComprasWindow(QMainWindow):
+    compra_registrada = Signal()
     def __init__(self):
         super().__init__()
 
@@ -284,6 +286,8 @@ class ComprasWindow(QMainWindow):
             total,
             productos
         )
+
+        self.compra_registrada.emit()
 
         QMessageBox.information(
             self,

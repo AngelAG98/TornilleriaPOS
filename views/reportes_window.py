@@ -100,12 +100,27 @@ class ReportesWindow(QMainWindow):
     def cargar_resumen(self):
         resumen = obtener_resumen_del_dia()
 
+        total_bruto = resumen["total_bruto"]
+        total_devuelto = resumen["total_devuelto"]
+
+        total_neto = (
+            total_bruto - total_devuelto
+        )
+
         self.ui.lblVentasHoy.setText(
             str(resumen["cantidad_ventas"])
         )
 
+        self.ui.lblTotalBruto.setText(
+            f"${total_bruto:.2f}"
+        )
+
+        self.ui.lblTotalDevuelto.setText(
+            f"${total_devuelto:.2f}"
+        )
+
         self.ui.lblTotalHoy.setText(
-            f'${resumen["total_vendido"]:.2f}'
+            f"${total_neto:.2f}"
         )
 
     def consultar_por_fechas(self):
@@ -114,10 +129,10 @@ class ReportesWindow(QMainWindow):
 
         if fecha_desde == fecha_hasta:
             self.ui.lblVentasHoyTitulo.setText("Ventas del día")
-            self.ui.lblTotalHoyTitulo.setText("Total vendido del día")
+            self.ui.lblTotalHoyTitulo.setText("Venta neta del día")
         else:
             self.ui.lblVentasHoyTitulo.setText("Ventas en el periodo")
-            self.ui.lblTotalHoyTitulo.setText("Total vendido en el periodo")
+            self.ui.lblTotalHoyTitulo.setText("Venta neta en el periodo")
 
         resumen = obtener_resumen_por_fechas(
             fecha_desde,
@@ -133,8 +148,23 @@ class ReportesWindow(QMainWindow):
             str(resumen["cantidad_ventas"])
         )
 
+        total_bruto = resumen["total_bruto"]
+        total_devuelto = resumen["total_devuelto"]
+
+        total_neto = (
+            total_bruto - total_devuelto
+        )
+
+        self.ui.lblTotalBruto.setText(
+            f"${total_bruto:.2f}"
+        )
+
+        self.ui.lblTotalDevuelto.setText(
+            f"${total_devuelto:.2f}"
+        )
+
         self.ui.lblTotalHoy.setText(
-            f'${resumen["total_vendido"]:.2f}'
+            f"${total_neto:.2f}"
         )
 
         self.ui.tblVentasDia.setRowCount(0)

@@ -15,7 +15,7 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QAbstractItemView, QApplication, QDateEdit, QFrame,
+from PySide6.QtWidgets import (QAbstractItemView, QApplication, QDateEdit, QGridLayout,
     QHBoxLayout, QHeaderView, QLabel, QMainWindow,
     QPushButton, QSizePolicy, QSpacerItem, QTableWidget,
     QTableWidgetItem, QWidget)
@@ -24,12 +24,12 @@ class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(800, 600)
+        MainWindow.resize(800, 549)
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.verticalLayoutWidget = QWidget(self.centralwidget)
         self.verticalLayoutWidget.setObjectName(u"verticalLayoutWidget")
-        self.verticalLayoutWidget.setGeometry(QRect(10, 10, 781, 31))
+        self.verticalLayoutWidget.setGeometry(QRect(10, 30, 411, 31))
         self.horizontalLayout = QHBoxLayout(self.verticalLayoutWidget)
         self.horizontalLayout.setObjectName(u"horizontalLayout")
         self.horizontalLayout.setContentsMargins(0, 0, 0, 0)
@@ -50,54 +50,9 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout.addItem(self.horizontalSpacer_2)
 
-        self.horizontalLayoutWidget = QWidget(self.centralwidget)
-        self.horizontalLayoutWidget.setObjectName(u"horizontalLayoutWidget")
-        self.horizontalLayoutWidget.setGeometry(QRect(10, 50, 781, 81))
-        self.horizontalLayout_2 = QHBoxLayout(self.horizontalLayoutWidget)
-        self.horizontalLayout_2.setObjectName(u"horizontalLayout_2")
-        self.horizontalLayout_2.setContentsMargins(0, 0, 0, 0)
-        self.frame = QFrame(self.horizontalLayoutWidget)
-        self.frame.setObjectName(u"frame")
-        self.frame.setFrameShape(QFrame.Shape.StyledPanel)
-        self.frame.setFrameShadow(QFrame.Shadow.Raised)
-        self.lblVentasHoyTitulo = QLabel(self.frame)
-        self.lblVentasHoyTitulo.setObjectName(u"lblVentasHoyTitulo")
-        self.lblVentasHoyTitulo.setGeometry(QRect(70, 10, 241, 31))
-        font1 = QFont()
-        font1.setPointSize(12)
-        font1.setBold(True)
-        self.lblVentasHoyTitulo.setFont(font1)
-        self.lblVentasHoyTitulo.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.lblVentasHoyTitulo.setWordWrap(True)
-        self.lblVentasHoy = QLabel(self.frame)
-        self.lblVentasHoy.setObjectName(u"lblVentasHoy")
-        self.lblVentasHoy.setGeometry(QRect(150, 40, 81, 41))
-        self.lblVentasHoy.setFont(font1)
-        self.lblVentasHoy.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-        self.horizontalLayout_2.addWidget(self.frame)
-
-        self.frame_2 = QFrame(self.horizontalLayoutWidget)
-        self.frame_2.setObjectName(u"frame_2")
-        self.frame_2.setFrameShape(QFrame.Shape.StyledPanel)
-        self.frame_2.setFrameShadow(QFrame.Shadow.Raised)
-        self.lblTotalHoy = QLabel(self.frame_2)
-        self.lblTotalHoy.setObjectName(u"lblTotalHoy")
-        self.lblTotalHoy.setGeometry(QRect(140, 40, 121, 31))
-        self.lblTotalHoy.setFont(font1)
-        self.lblTotalHoy.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.lblTotalHoyTitulo = QLabel(self.frame_2)
-        self.lblTotalHoyTitulo.setObjectName(u"lblTotalHoyTitulo")
-        self.lblTotalHoyTitulo.setGeometry(QRect(60, 10, 271, 31))
-        self.lblTotalHoyTitulo.setFont(font1)
-        self.lblTotalHoyTitulo.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.lblTotalHoyTitulo.setWordWrap(True)
-
-        self.horizontalLayout_2.addWidget(self.frame_2)
-
         self.verticalLayoutWidget_3 = QWidget(self.centralwidget)
         self.verticalLayoutWidget_3.setObjectName(u"verticalLayoutWidget_3")
-        self.verticalLayoutWidget_3.setGeometry(QRect(200, 200, 411, 391))
+        self.verticalLayoutWidget_3.setGeometry(QRect(10, 130, 411, 391))
         self.horizontalLayout_3 = QHBoxLayout(self.verticalLayoutWidget_3)
         self.horizontalLayout_3.setObjectName(u"horizontalLayout_3")
         self.horizontalLayout_3.setContentsMargins(0, 0, 0, 0)
@@ -120,7 +75,7 @@ class Ui_MainWindow(object):
 
         self.horizontalLayoutWidget_2 = QWidget(self.centralwidget)
         self.horizontalLayoutWidget_2.setObjectName(u"horizontalLayoutWidget_2")
-        self.horizontalLayoutWidget_2.setGeometry(QRect(200, 140, 411, 51))
+        self.horizontalLayoutWidget_2.setGeometry(QRect(10, 70, 411, 51))
         self.horizontalLayout_4 = QHBoxLayout(self.horizontalLayoutWidget_2)
         self.horizontalLayout_4.setObjectName(u"horizontalLayout_4")
         self.horizontalLayout_4.setContentsMargins(0, 0, 0, 0)
@@ -151,6 +106,73 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_4.addWidget(self.btnConsultar)
 
+        self.verticalLayoutWidget_2 = QWidget(self.centralwidget)
+        self.verticalLayoutWidget_2.setObjectName(u"verticalLayoutWidget_2")
+        self.verticalLayoutWidget_2.setGeometry(QRect(449, 139, 291, 321))
+        self.gridLayout = QGridLayout(self.verticalLayoutWidget_2)
+        self.gridLayout.setObjectName(u"gridLayout")
+        self.gridLayout.setContentsMargins(0, 0, 0, 0)
+        self.lblVentasHoy = QLabel(self.verticalLayoutWidget_2)
+        self.lblVentasHoy.setObjectName(u"lblVentasHoy")
+        font1 = QFont()
+        font1.setPointSize(12)
+        font1.setBold(True)
+        self.lblVentasHoy.setFont(font1)
+        self.lblVentasHoy.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.gridLayout.addWidget(self.lblVentasHoy, 0, 1, 1, 1)
+
+        self.lblVentasHoyTitulo = QLabel(self.verticalLayoutWidget_2)
+        self.lblVentasHoyTitulo.setObjectName(u"lblVentasHoyTitulo")
+        self.lblVentasHoyTitulo.setFont(font1)
+        self.lblVentasHoyTitulo.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.lblVentasHoyTitulo.setWordWrap(True)
+
+        self.gridLayout.addWidget(self.lblVentasHoyTitulo, 0, 0, 1, 1)
+
+        self.lblTotalDevuelto = QLabel(self.verticalLayoutWidget_2)
+        self.lblTotalDevuelto.setObjectName(u"lblTotalDevuelto")
+        self.lblTotalDevuelto.setFont(font1)
+        self.lblTotalDevuelto.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.gridLayout.addWidget(self.lblTotalDevuelto, 2, 1, 1, 1)
+
+        self.lblDevolucionesTitulo = QLabel(self.verticalLayoutWidget_2)
+        self.lblDevolucionesTitulo.setObjectName(u"lblDevolucionesTitulo")
+        self.lblDevolucionesTitulo.setFont(font1)
+        self.lblDevolucionesTitulo.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.gridLayout.addWidget(self.lblDevolucionesTitulo, 2, 0, 1, 1)
+
+        self.lblTotalHoyTitulo = QLabel(self.verticalLayoutWidget_2)
+        self.lblTotalHoyTitulo.setObjectName(u"lblTotalHoyTitulo")
+        self.lblTotalHoyTitulo.setFont(font1)
+        self.lblTotalHoyTitulo.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.lblTotalHoyTitulo.setWordWrap(True)
+
+        self.gridLayout.addWidget(self.lblTotalHoyTitulo, 3, 0, 1, 1)
+
+        self.lblTotalHoy = QLabel(self.verticalLayoutWidget_2)
+        self.lblTotalHoy.setObjectName(u"lblTotalHoy")
+        self.lblTotalHoy.setFont(font1)
+        self.lblTotalHoy.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.gridLayout.addWidget(self.lblTotalHoy, 3, 1, 1, 1)
+
+        self.lblBrutaTitulo = QLabel(self.verticalLayoutWidget_2)
+        self.lblBrutaTitulo.setObjectName(u"lblBrutaTitulo")
+        self.lblBrutaTitulo.setFont(font1)
+        self.lblBrutaTitulo.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.gridLayout.addWidget(self.lblBrutaTitulo, 1, 0, 1, 1)
+
+        self.lblTotalBruto = QLabel(self.verticalLayoutWidget_2)
+        self.lblTotalBruto.setObjectName(u"lblTotalBruto")
+        self.lblTotalBruto.setFont(font1)
+        self.lblTotalBruto.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.gridLayout.addWidget(self.lblTotalBruto, 1, 1, 1, 1)
+
         MainWindow.setCentralWidget(self.centralwidget)
 
         self.retranslateUi(MainWindow)
@@ -161,10 +183,6 @@ class Ui_MainWindow(object):
     def retranslateUi(self, MainWindow):
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"MainWindow", None))
         self.label.setText(QCoreApplication.translate("MainWindow", u"Reporte de Ventas", None))
-        self.lblVentasHoyTitulo.setText(QCoreApplication.translate("MainWindow", u"Ventas de hoy ", None))
-        self.lblVentasHoy.setText(QCoreApplication.translate("MainWindow", u"0", None))
-        self.lblTotalHoy.setText(QCoreApplication.translate("MainWindow", u"$0.00", None))
-        self.lblTotalHoyTitulo.setText(QCoreApplication.translate("MainWindow", u"Total vendido hoy", None))
         ___qtablewidgetitem = self.tblVentasDia.horizontalHeaderItem(0)
         ___qtablewidgetitem.setText(QCoreApplication.translate("MainWindow", u"Folio", None))
         ___qtablewidgetitem1 = self.tblVentasDia.horizontalHeaderItem(1)
@@ -176,5 +194,13 @@ class Ui_MainWindow(object):
         self.label_2.setText(QCoreApplication.translate("MainWindow", u"Desde:", None))
         self.label_3.setText(QCoreApplication.translate("MainWindow", u"Hasta:", None))
         self.btnConsultar.setText(QCoreApplication.translate("MainWindow", u"Consultar", None))
+        self.lblVentasHoy.setText(QCoreApplication.translate("MainWindow", u"0", None))
+        self.lblVentasHoyTitulo.setText(QCoreApplication.translate("MainWindow", u"Ventas de hoy :", None))
+        self.lblTotalDevuelto.setText(QCoreApplication.translate("MainWindow", u"$0.00", None))
+        self.lblDevolucionesTitulo.setText(QCoreApplication.translate("MainWindow", u"Devoluciones:", None))
+        self.lblTotalHoyTitulo.setText(QCoreApplication.translate("MainWindow", u"Venta Neta:", None))
+        self.lblTotalHoy.setText(QCoreApplication.translate("MainWindow", u"$0.00", None))
+        self.lblBrutaTitulo.setText(QCoreApplication.translate("MainWindow", u"Venta Bruta", None))
+        self.lblTotalBruto.setText(QCoreApplication.translate("MainWindow", u"$0.00", None))
     # retranslateUi
 

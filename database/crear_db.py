@@ -56,6 +56,39 @@ def crear_tablas():
     """)
 
     cursor.execute("""
+    CREATE TABLE IF NOT EXISTS devoluciones (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        venta_id INTEGER NOT NULL,
+        fecha TEXT NOT NULL,
+        total REAL NOT NULL,
+
+        FOREIGN KEY (venta_id)
+            REFERENCES ventas(id)
+    );
+    """)
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS detalle_devoluciones (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        devolucion_id INTEGER NOT NULL,
+        detalle_venta_id INTEGER NOT NULL,
+        producto_id INTEGER NOT NULL,
+        cantidad INTEGER NOT NULL,
+        precio REAL NOT NULL,
+        subtotal REAL NOT NULL,
+
+        FOREIGN KEY (devolucion_id)
+            REFERENCES devoluciones(id),
+
+        FOREIGN KEY (detalle_venta_id)
+            REFERENCES detalle_ventas(id),
+
+        FOREIGN KEY (producto_id)
+            REFERENCES productos(id)
+    );
+    """)
+
+    cursor.execute("""
     CREATE TABLE IF NOT EXISTS compras (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         folio INTEGER NOT NULL UNIQUE,

@@ -27,6 +27,7 @@ from controllers.producto_controller import (
 
 
 class MainWindow(QMainWindow):
+    
     def __init__(self):
         super().__init__()
 
@@ -423,6 +424,11 @@ class MainWindow(QMainWindow):
             return
 
         self.ventana_historial = HistorialWindow()
+
+        self.ventana_historial.devolucion_registrada.connect(
+            self.cargar_productos
+        )
+
         self.ventana_historial.show()
 
     def abrir_reportes(self):
@@ -430,12 +436,20 @@ class MainWindow(QMainWindow):
         self.ventana_reportes.show()
 
     def abrir_compras(self):
-        if hasattr(self, "ventana_compras") and self.ventana_compras.isVisible():
+        if (
+            hasattr(self, "ventana_compras")
+            and self.ventana_compras.isVisible()
+        ):
             self.ventana_compras.raise_()
             self.ventana_compras.activateWindow()
             return
 
         self.ventana_compras = ComprasWindow()
+
+        self.ventana_compras.compra_registrada.connect(
+            self.cargar_productos
+        )
+
         self.ventana_compras.show()
 
     def abrir_historial_compras(self):

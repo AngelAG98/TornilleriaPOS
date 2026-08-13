@@ -190,7 +190,7 @@
             <x>10</x>
             <y>10</y>
             <width>621</width>
-            <height>551</height>
+            <height>491</height>
            </rect>
           </property>
           <layout class="QVBoxLayout" name="verticalLayout_3">
@@ -345,7 +345,52 @@
                </property>
               </widget>
              </item>
+             <item>
+              <widget class="QPushButton" name="btnDevolver">
+               <property name="text">
+                <string>Devolver Productos</string>
+               </property>
+              </widget>
+             </item>
             </layout>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="gridLayoutWidget">
+          <property name="geometry">
+           <rect>
+            <x>9</x>
+            <y>509</y>
+            <width>621</width>
+            <height>54</height>
+           </rect>
+          </property>
+          <layout class="QGridLayout" name="gridLayout">
+           <item row="1" column="0">
+            <widget class="QLabel" name="lblTotalNeto">
+             <property name="font">
+              <font>
+               <pointsize>14</pointsize>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>NETO: $0.00</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="0">
+            <widget class="QLabel" name="lblTotalDevuelto">
+             <property name="font">
+              <font>
+               <pointsize>14</pointsize>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>DEVUELTO: $0.00</string>
+             </property>
+            </widget>
            </item>
           </layout>
          </widget>

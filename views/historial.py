@@ -16,10 +16,10 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QComboBox, QFormLayout, QFrame,
-    QHBoxLayout, QHeaderView, QLabel, QLayout,
-    QLineEdit, QMainWindow, QPushButton, QSizePolicy,
-    QSpacerItem, QTableWidget, QTableWidgetItem, QVBoxLayout,
-    QWidget)
+    QGridLayout, QHBoxLayout, QHeaderView, QLabel,
+    QLayout, QLineEdit, QMainWindow, QPushButton,
+    QSizePolicy, QSpacerItem, QTableWidget, QTableWidgetItem,
+    QVBoxLayout, QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
@@ -138,7 +138,7 @@ class Ui_MainWindow(object):
         self.frameDetalle.setFrameShadow(QFrame.Shadow.Raised)
         self.verticalLayoutWidget_3 = QWidget(self.frameDetalle)
         self.verticalLayoutWidget_3.setObjectName(u"verticalLayoutWidget_3")
-        self.verticalLayoutWidget_3.setGeometry(QRect(10, 10, 621, 551))
+        self.verticalLayoutWidget_3.setGeometry(QRect(10, 10, 621, 491))
         self.verticalLayout_3 = QVBoxLayout(self.verticalLayoutWidget_3)
         self.verticalLayout_3.setObjectName(u"verticalLayout_3")
         self.verticalLayout_3.setContentsMargins(0, 0, 0, 0)
@@ -241,8 +241,34 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_4.addWidget(self.btnReimprimir)
 
+        self.btnDevolver = QPushButton(self.verticalLayoutWidget_3)
+        self.btnDevolver.setObjectName(u"btnDevolver")
+
+        self.horizontalLayout_4.addWidget(self.btnDevolver)
+
 
         self.verticalLayout_3.addLayout(self.horizontalLayout_4)
+
+        self.gridLayoutWidget = QWidget(self.frameDetalle)
+        self.gridLayoutWidget.setObjectName(u"gridLayoutWidget")
+        self.gridLayoutWidget.setGeometry(QRect(9, 509, 621, 54))
+        self.gridLayout = QGridLayout(self.gridLayoutWidget)
+        self.gridLayout.setObjectName(u"gridLayout")
+        self.gridLayout.setContentsMargins(0, 0, 0, 0)
+        self.lblTotalNeto = QLabel(self.gridLayoutWidget)
+        self.lblTotalNeto.setObjectName(u"lblTotalNeto")
+        font3 = QFont()
+        font3.setPointSize(14)
+        font3.setBold(True)
+        self.lblTotalNeto.setFont(font3)
+
+        self.gridLayout.addWidget(self.lblTotalNeto, 1, 0, 1, 1)
+
+        self.lblTotalDevuelto = QLabel(self.gridLayoutWidget)
+        self.lblTotalDevuelto.setObjectName(u"lblTotalDevuelto")
+        self.lblTotalDevuelto.setFont(font3)
+
+        self.gridLayout.addWidget(self.lblTotalDevuelto, 0, 0, 1, 1)
 
 
         self.horizontalLayout.addWidget(self.frameDetalle)
@@ -296,5 +322,8 @@ class Ui_MainWindow(object):
         ___qtablewidgetitem9.setText(QCoreApplication.translate("MainWindow", u"Subtotal", None))
         self.lblTotalVenta.setText(QCoreApplication.translate("MainWindow", u"TOTAL:", None))
         self.btnReimprimir.setText(QCoreApplication.translate("MainWindow", u"Reimprimir Ticket", None))
+        self.btnDevolver.setText(QCoreApplication.translate("MainWindow", u"Devolver Productos", None))
+        self.lblTotalNeto.setText(QCoreApplication.translate("MainWindow", u"NETO: $0.00", None))
+        self.lblTotalDevuelto.setText(QCoreApplication.translate("MainWindow", u"DEVUELTO: $0.00", None))
     # retranslateUi
 

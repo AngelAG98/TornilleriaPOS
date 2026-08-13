@@ -8,10 +8,23 @@ def obtener_resumen_del_dia():
     cursor.execute("""
         SELECT
             COUNT(*) AS cantidad_ventas,
-            COALESCE(SUM(total), 0) AS total_vendido
-        FROM ventas
-        WHERE DATE(fecha) = DATE('now', 'localtime')
-          AND estado = 'COMPLETADA'
+
+            COALESCE(SUM(v.total), 0) AS total_bruto,
+
+            COALESCE(
+                SUM(
+                    (
+                        SELECT COALESCE(SUM(d.total), 0)
+                        FROM devoluciones d
+                        WHERE d.venta_id = v.id
+                    )
+                ),
+                0
+            ) AS total_devuelto
+
+        FROM ventas v
+        WHERE DATE(v.fecha) = DATE('now', 'localtime')
+          AND v.estado = 'COMPLETADA'
     """)
 
     resumen = cursor.fetchone()
@@ -49,10 +62,23 @@ def obtener_resumen_por_fechas(fecha_desde, fecha_hasta):
     cursor.execute("""
         SELECT
             COUNT(*) AS cantidad_ventas,
-            COALESCE(SUM(total), 0) AS total_vendido
-        FROM ventas
-        WHERE DATE(fecha) BETWEEN DATE(?) AND DATE(?)
-          AND estado = 'COMPLETADA'
+
+            COALESCE(SUM(v.total), 0) AS total_bruto,
+
+            COALESCE(
+                SUM(
+                    (
+                        SELECT COALESCE(SUM(d.total), 0)
+                        FROM devoluciones d
+                        WHERE d.venta_id = v.id
+                    )
+                ),
+                0
+            ) AS total_devuelto
+
+        FROM ventas v
+        WHERE DATE(v.fecha) BETWEEN DATE(?) AND DATE(?)
+          AND v.estado = 'COMPLETADA'
     """, (
         fecha_desde,
         fecha_hasta

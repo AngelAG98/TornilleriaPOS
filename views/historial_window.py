@@ -2,9 +2,10 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QTableWidgetItem,
     QHeaderView,
-    QAbstractItemView
+    QAbstractItemView,
+    QDialog
 )
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from controllers.historial_controller import (
     obtener_ventas,
     obtener_detalle_venta
@@ -12,8 +13,10 @@ from controllers.historial_controller import (
 from views.historial import Ui_MainWindow
 from datetime import datetime
 from tickets.ticket_generator import generar_ticket
+from views.devolucion_window import DevolucionWindow
 
 class HistorialWindow(QMainWindow):
+    devolucion_registrada = Signal()
     def __init__(self):
         super().__init__()
 
@@ -44,8 +47,14 @@ class HistorialWindow(QMainWindow):
         self.ui.tblDetalleVenta.horizontalHeader().setSectionResizeMode(
             QHeaderView.Stretch
         )
+
+        self.ui.tblVentas.setColumnCount(6)
+
         self.ui.tblVentas.setColumnHidden(4, True)
+        self.ui.tblVentas.setColumnHidden(5, True)
+
         self.configurar_tablas()
+
         self.ui.tblVentas.itemSelectionChanged.connect(
                     self.mostrar_detalle
                 )
@@ -57,6 +66,10 @@ class HistorialWindow(QMainWindow):
             self.reimprimir_ticket
         )
         self.cargar_ventas()
+
+        self.ui.btnDevolver.clicked.connect(
+            self.abrir_devolucion
+        )
         
 
     def cargar_ventas(self):
@@ -104,10 +117,30 @@ class HistorialWindow(QMainWindow):
                 QTableWidgetItem(f"${venta['total']:.2f}")
             )
 
+            total = venta["total"]
+            total_devuelto = venta["total_devuelto"]
+
+            if total_devuelto <= 0:
+                estado = "COMPLETADA"
+
+            elif total_devuelto < total:
+                estado = "DEVOLUCIÓN PARCIAL"
+
+            else:
+                estado = "DEVUELTA"
+
             self.ui.tblVentas.setItem(
                 fila,
                 4,
-                QTableWidgetItem(venta["estado"])
+                QTableWidgetItem(estado)
+            )
+
+            self.ui.tblVentas.setItem(
+                fila,
+                5,
+                QTableWidgetItem(
+                    f"{total_devuelto:.2f}"
+                )
             )
 
         if self.ui.tblVentas.rowCount() > 0:
@@ -136,7 +169,14 @@ class HistorialWindow(QMainWindow):
             self.ui.tblVentas.item(fila, 2).text()
         )
 
-        self.ui.lblEstado.setText("COMPLETADA")
+        estado = self.ui.tblVentas.item(
+            fila,
+            4
+        ).text()
+
+        self.ui.lblEstado.setText(
+            estado
+        )
 
         self.ui.tblDetalleVenta.setRowCount(0)
 
@@ -224,6 +264,29 @@ class HistorialWindow(QMainWindow):
 
         self.ui.lblTotalVenta.setText(
             f"TOTAL: {total}"
+        )
+
+        total_original = float(
+            total.replace("$", "")
+        )
+
+        total_devuelto = float(
+            self.ui.tblVentas.item(
+                fila,
+                5
+            ).text()
+        )
+
+        total_neto = (
+            total_original - total_devuelto
+        )
+
+        self.ui.lblTotalDevuelto.setText(
+            f"DEVUELTO: ${total_devuelto:.2f}"
+        )
+
+        self.ui.lblTotalNeto.setText(
+            f"NETO: ${total_neto:.2f}"
         )
 
     def reimprimir_ticket(self):
@@ -339,3 +402,39 @@ class HistorialWindow(QMainWindow):
         # Evitar mover columnas
         header_ventas.setSectionsMovable(False)
         header_detalle.setSectionsMovable(False)
+
+    def abrir_devolucion(self):
+        fila = self.ui.tblVentas.currentRow()
+
+        if fila < 0:
+            return
+
+        item_folio = self.ui.tblVentas.item(
+            fila,
+            0
+        )
+
+        venta_id = item_folio.data(
+            Qt.UserRole
+        )
+
+        folio = int(
+            item_folio.text()
+        )
+
+        fecha = self.ui.tblVentas.item(
+            fila,
+            1
+        ).text()
+
+        dialogo = DevolucionWindow(
+            venta_id,
+            folio,
+            fecha
+        )
+
+        resultado = dialogo.exec()
+
+        if resultado == QDialog.DialogCode.Accepted:
+            self.cargar_ventas()
+            self.devolucion_registrada.emit()

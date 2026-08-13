@@ -306,6 +306,94 @@ def imprimir_archivo(ruta):
     except Exception as e:
         print(f"No fue posible imprimir el ticket: {e}")
 
+def imprimir_ticket_termico(venta, productos):
+    ESC = b"\x1b"
+    GS = b"\x1d"
+
+    datos = bytearray()
+
+    datos += ESC + b"@"
+
+    datos += ESC + b"a\x01"
+
+    datos += "TORNICENTRO DE ACAMBARO\n".encode(
+        "cp850",
+        errors="replace"
+    )
+
+    datos += "Tornillos, Tuercas, Birlos\n".encode(
+        "cp850",
+        errors="replace"
+    )
+
+    datos += "y Perno Agricola\n".encode(
+        "cp850",
+        errors="replace"
+    )
+
+    datos += b"\n"
+
+    datos += ESC + b"a\x00"
+
+    fecha_hora = datetime.strptime(
+        venta["fecha"],
+        "%Y-%m-%d %H:%M:%S"
+    )
+
+    fecha = fecha_hora.strftime("%d/%m/%Y")
+    hora = fecha_hora.strftime("%H:%M:%S")
+
+    datos += f'Folio: {venta["folio"]:06d}\n'.encode("cp850")
+    datos += f"Fecha: {fecha}\n".encode("cp850")
+    datos += f"Hora: {hora}\n".encode("cp850")
+
+    datos += b"------------------------------------------\n"
+
+    for producto in productos:
+        descripcion = construir_descripcion(producto)
+
+        datos += (
+            f'{producto["cantidad"]} x {descripcion}\n'
+        ).encode("cp850", errors="replace")
+
+        datos += (
+            f'Unit: ${producto["precio"]:.2f}   '
+            f'Importe: ${producto["subtotal"]:.2f}\n'
+        ).encode("cp850")
+
+        datos += b"\n"
+
+    datos += b"------------------------------------------\n"
+
+    # Negrita
+    datos += ESC + b"E\x01"
+
+    datos += (
+        f'TOTAL: ${venta["total"]:.2f}\n'
+    ).encode("cp850")
+
+    datos += ESC + b"E\x00"
+
+    datos += b"\n"
+
+    # Centrar
+    datos += ESC + b"a\x01"
+    datos += "Gracias por su compra\n".encode("cp850")
+
+    # Avanzar papel
+    datos += b"\n\n\n"
+
+    # Corte
+    datos += GS + b"V\x00"
+
+    proceso = subprocess.run(
+        ["lp", "-d", "PDV-80I", "-o", "raw"],
+        input=bytes(datos),
+        check=True
+    )
+
+    return proceso
+
 def generar_ticket(
     venta_id,
     imprimir=False,
@@ -360,7 +448,10 @@ def generar_ticket(
     ticket.guardar()
 
     if imprimir:
-        imprimir_archivo(ruta_salida)
+        imprimir_ticket_termico(
+            venta,
+            productos
+        )
 
     if abrir:
         abrir_archivo(ruta_salida)
